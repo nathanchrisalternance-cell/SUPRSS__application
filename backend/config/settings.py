@@ -38,6 +38,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
+     # Third party apps
+    'rest_framework',
+    'rest_framework_simplejwt',
+    'corsheaders',
+    'django_filters',
+    'celery',
+    
     'apps.accounts.apps.AccountsAppConfig',
     'apps.collections.apps.CollectionsAppConfig',
     'apps.feeds.apps.FeedsAppConfig',
@@ -49,12 +56,6 @@ INSTALLED_APPS = [
     'apps.notifications.apps.NotificationsAppConfig',
     
     
-    'rest_framework',
-    'corsheaders',
-    'django_filters',
-    'django_extensions',
-    'django_rest_passwordreset',
-    'django_rest_framework_simplejwt',
 ]
 
 REST_FRAMEWORK = {
