@@ -1,36 +1,10 @@
 import uuid
-from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils import timezone
 from django.core.validators import RegexValidator
 
-
-class UserManager(BaseUserManager):
-    """Manager personnalisé pour le modèle User"""
-    
-    def create_user(self, email, username, password=None, **extra_fields):
-        if not email:
-            raise ValueError('L\'email est obligatoire')
-        if not username:
-            raise ValueError('Le nom d\'utilisateur est obligatoire')
-        
-        email = self.normalize_email(email)
-        user = self.model(email=email, username=username, **extra_fields)
-        user.set_password(password)
-        user.save(using=self._db)
-        return user
-    
-    def create_superuser(self, email, username, password=None, **extra_fields):
-        extra_fields.setdefault('is_staff', True)
-        extra_fields.setdefault('is_superuser', True)
-        extra_fields.setdefault('is_active', True)
-        
-        if extra_fields.get('is_staff') is not True:
-            raise ValueError('Le superuser doit avoir is_staff=True.')
-        if extra_fields.get('is_superuser') is not True:
-            raise ValueError('Le superuser doit avoir is_superuser=True.')
-        
-        return self.create_user(email, username, password, **extra_fields)
+from apps.accounts.managers import UserManager
 
 
 class User(AbstractUser):
@@ -112,6 +86,7 @@ class User(AbstractUser):
     def update_last_activity(self):
         self.last_activity = timezone.now()
         self.save(update_fields=['last_activity'])
+
 
 
 class UserPreferences(models.Model):
