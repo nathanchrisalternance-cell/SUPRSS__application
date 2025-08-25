@@ -1,0 +1,459 @@
+@startuml SuprSS_Class_Diagram
+
+!define ENTITY class
+!define ABSTRACT_CLASS abstract class
+!define INTERFACE interface
+
+' Styles
+skinparam class {
+    BackgroundColor White
+    ArrowColor Black
+    BorderColor Black
+}
+
+skinparam package {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+}
+
+' Package Accounts
+package "Accounts" {
+    
+    ABSTRACT_CLASS AbstractUser {
+        +username: CharField
+        +first_name: CharField
+        +last_name: CharField
+        +is_active: BooleanField
+        +date_joined: DateTimeField
+        +last_login: DateTimeField
+    }
+    
+    class User {
+        +id: UUIDField
+        +email: EmailField
+        +username: CharField
+        +first_name: CharField
+        +last_name: CharField
+        +bio: TextField
+        +avatar: URLField
+        +date_of_birth: DateField
+        +phone: CharField
+        +is_active: BooleanField
+        +is_verified: BooleanField
+        +email_verification_token: UUIDField
+        +email_verification_expires: DateTimeField
+        +last_activity: DateTimeField
+        +failed_login_attempts: PositiveIntegerField
+        +locked_until: DateTimeField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +get_full_name(): str
+        +get_short_name(): str
+        +is_locked(): bool
+        +increment_failed_login(): void
+        +reset_failed_login(): void
+        +update_last_activity(): void
+    }
+    
+    class UserPreferences {
+        +id: UUIDField
+        +user: OneToOneField
+        +theme: CharField
+        +font_size: PositiveIntegerField
+        +language: CharField
+        +timezone: CharField
+        +email_notifications: BooleanField
+        +push_notifications: BooleanField
+        +digest_frequency: CharField
+        +auto_mark_read: BooleanField
+        +show_images: BooleanField
+        +compact_view: BooleanField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+    }
+    
+    class OAuthProvider {
+        +id: UUIDField
+        +user: ForeignKey
+        +provider: CharField
+        +provider_user_id: CharField
+        +access_token: TextField
+        +refresh_token: TextField
+        +expires_at: DateTimeField
+        +provider_username: CharField
+        +provider_email: EmailField
+        +provider_avatar: URLField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +is_expired(): bool
+        +needs_refresh(): bool
+    }
+    
+    class EmailVerification {
+        +id: UUIDField
+        +user: ForeignKey
+        +email: EmailField
+        +token: UUIDField
+        +is_used: BooleanField
+        +expires_at: DateTimeField
+        +created_at: DateTimeField
+        --
+        +is_expired(): bool
+        +is_valid(): bool
+    }
+    
+    class PasswordReset {
+        +id: UUIDField
+        +user: ForeignKey
+        +token: UUIDField
+        +is_used: BooleanField
+        +expires_at: DateTimeField
+        +created_at: DateTimeField
+        --
+        +is_expired(): bool
+        +is_valid(): bool
+    }
+    
+    User --|> AbstractUser
+    User ||--|| UserPreferences
+    User ||--o{ OAuthProvider
+    User ||--o{ EmailVerification
+    User ||--o{ PasswordReset
+}
+
+' Package Feeds
+package "Feeds" {
+    
+    class FeedCategory {
+        +id: UUIDField
+        +name: CharField
+        +slug: SlugField
+        +description: TextField
+        +color: CharField
+        +icon: CharField
+        +parent: ForeignKey
+        +created_by: ForeignKey
+        +is_active: BooleanField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +get_absolute_url(): str
+        +get_full_path(): str
+        +get_descendants(): list
+        +get_ancestors(): list
+    }
+    
+    class FeedSource {
+        +id: UUIDField
+        +name: CharField
+        +url: URLField
+        +description: TextField
+        +language: CharField
+        +country: CharField
+        +timezone: CharField
+        +last_checked: DateTimeField
+        +is_active: BooleanField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +get_absolute_url(): str
+    }
+    
+    class Feed {
+        +id: UUIDField
+        +title: CharField
+        +url: URLField
+        +description: TextField
+        +source: ForeignKey
+        +category: ForeignKey
+        +status: CharField
+        +update_frequency: IntegerField
+        +max_articles: PositiveIntegerField
+        +feed_type: CharField
+        +language: CharField
+        +last_modified: DateTimeField
+        +etag: CharField
+        +articles_count: PositiveIntegerField
+        +last_fetch: DateTimeField
+        +next_fetch: DateTimeField
+        +error_count: PositiveIntegerField
+        +last_error: TextField
+        +created_by: ForeignKey
+        +is_active: BooleanField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +get_absolute_url(): str
+        +clean(): void
+        +update_next_fetch(): void
+        +mark_as_fetched(): void
+        +get_collections_count(): int
+    }
+    
+    class FeedCollection {
+        +id: UUIDField
+        +feed: ForeignKey
+        +collection: ForeignKey
+        +is_active: BooleanField
+        +added_by: ForeignKey
+        +added_at: DateTimeField
+    }
+    
+    class FeedSubscription {
+        +id: UUIDField
+        +user: ForeignKey
+        +feed: ForeignKey
+        +is_active: BooleanField
+        +notify_on_new_articles: BooleanField
+        +auto_mark_read: BooleanField
+        +subscribed_at: DateTimeField
+        +last_read: DateTimeField
+    }
+    
+    FeedCategory ||--o{ FeedCategory : parent
+    FeedCategory ||--o{ Feed
+    FeedSource ||--o{ Feed
+    Feed ||--o{ FeedCollection
+    Feed ||--o{ FeedSubscription
+}
+
+' Package Articles
+package "Articles" {
+    
+    class Article {
+        +id: UUIDField
+        +guid: CharField
+        +external_id: CharField
+        +title: CharField
+        +description: TextField
+        +content: TextField
+        +content_type: CharField
+        +link: URLField
+        +image_url: URLField
+        +audio_url: URLField
+        +video_url: URLField
+        +author: CharField
+        +author_email: EmailField
+        +author_url: URLField
+        +published_date: DateTimeField
+        +updated_date: DateTimeField
+        +feed: ForeignKey
+        +status: CharField
+        +language: CharField
+        +tags: JSONField
+        +word_count: PositiveIntegerField
+        +reading_time: PositiveIntegerField
+        +is_encrypted: BooleanField
+        +view_count: PositiveIntegerField
+        +share_count: PositiveIntegerField
+        +comment_count: PositiveIntegerField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +is_recent: bool
+        +is_popular: bool
+    }
+    
+    class ArticleContent {
+        +id: UUIDField
+        +article: ForeignKey
+        +content_type: CharField
+        +content: TextField
+        +language: CharField
+        +created_at: DateTimeField
+        +is_primary: BooleanField
+    }
+    
+    class ArticleInteraction {
+        +id: UUIDField
+        +user: ForeignKey
+        +article: ForeignKey
+        +interaction_type: CharField
+        +value: BooleanField
+        +metadata: JSONField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+    }
+    
+    class ArticleComment {
+        +id: UUIDField
+        +article: ForeignKey
+        +user: ForeignKey
+        +parent_comment: ForeignKey
+        +content: TextField
+        +is_public: BooleanField
+        +is_moderated: BooleanField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +reply_count: int
+    }
+    
+    class ArticleShare {
+        +id: UUIDField
+        +article: ForeignKey
+        +user: ForeignKey
+        +share_type: CharField
+        +target: CharField
+        +metadata: JSONField
+        +created_at: DateTimeField
+    }
+    
+    class ArticleCollection {
+        +id: UUIDField
+        +article: ForeignKey
+        +collection: ForeignKey
+        +added_by: ForeignKey
+        +added_at: DateTimeField
+        +is_featured: BooleanField
+        +notes: TextField
+    }
+    
+    Article ||--o{ ArticleContent
+    Article ||--o{ ArticleInteraction
+    Article ||--o{ ArticleComment
+    Article ||--o{ ArticleShare
+    Article ||--o{ ArticleCollection
+    ArticleComment ||--o{ ArticleComment : parent_comment
+}
+
+' Package Collections
+package "Collections" {
+    
+    class Collection {
+        +id: UUIDField
+        +name: CharField
+        +slug: SlugField
+        +description: TextField
+        +created_by: ForeignKey
+        +visibility: CharField
+        +is_active: BooleanField
+        +allow_public_access: BooleanField
+        +require_approval: BooleanField
+        +color: CharField
+        +icon: CharField
+        +cover_image: URLField
+        +feeds_count: PositiveIntegerField
+        +articles_count: PositiveIntegerField
+        +members_count: PositiveIntegerField
+        +last_activity: DateTimeField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +get_absolute_url(): str
+        +is_owner(): bool
+        +is_member(): bool
+        +can_access(): bool
+        +can_edit(): bool
+        +can_add_feeds(): bool
+        +can_manage_members(): bool
+        +update_stats(): void
+    }
+    
+    class CollectionMember {
+        +id: UUIDField
+        +collection: ForeignKey
+        +user: ForeignKey
+        +status: CharField
+        +role: CharField
+        +can_read: BooleanField
+        +can_add_feeds: BooleanField
+        +can_edit_feeds: BooleanField
+        +can_delete_feeds: BooleanField
+        +can_comment: BooleanField
+        +can_edit_collection: BooleanField
+        +can_manage_members: BooleanField
+        +invited_by: ForeignKey
+        +invitation_message: TextField
+        +joined_at: DateTimeField
+        +left_at: DateTimeField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        --
+        +accept(): void
+        +reject(): void
+        +leave(): void
+        +remove(): void
+        +set_permissions_by_role(): void
+    }
+    
+    class CollectionInvitation {
+        +id: UUIDField
+        +collection: ForeignKey
+        +email: EmailField
+        +user: ForeignKey
+        +invited_by: ForeignKey
+        +message: TextField
+        +proposed_role: CharField
+        +status: CharField
+        +token: UUIDField
+        +expires_at: DateTimeField
+        +created_at: DateTimeField
+        +updated_at: DateTimeField
+        +responded_at: DateTimeField
+        --
+        +is_expired(): bool
+        +is_valid(): bool
+        +accept(): CollectionMember
+        +reject(): void
+        +cancel(): void
+    }
+    
+    Collection ||--o{ CollectionMember
+    Collection ||--o{ CollectionInvitation
+    CollectionMember ||--o{ CollectionInvitation : invited_by
+}
+
+' Package Categories
+package "Categories" {
+    ' Les modèles de catégories sont déjà définis dans Feeds
+}
+
+' Package Interactions
+package "Interactions" {
+    ' Modèles à implémenter
+}
+
+' Package Messaging
+package "Messaging" {
+    ' Modèles à implémenter
+}
+
+' Package Notifications
+package "Notifications" {
+    ' Modèles à implémenter
+}
+
+' Relations entre packages
+User ||--o{ Feed : created_by
+User ||--o{ FeedCategory : created_by
+User ||--o{ Collection : created_by
+User ||--o{ FeedSubscription
+User ||--o{ ArticleInteraction
+User ||--o{ ArticleComment
+User ||--o{ ArticleShare
+User ||--o{ ArticleCollection : added_by
+User ||--o{ CollectionMember
+User ||--o{ CollectionInvitation : invited_by
+
+Feed ||--o{ Article
+Feed ||--o{ FeedCollection
+Feed ||--o{ FeedSubscription
+
+Collection ||--o{ FeedCollection
+Collection ||--o{ ArticleCollection
+Collection ||--o{ CollectionMember
+Collection ||--o{ CollectionInvitation
+
+FeedCategory ||--o{ Article : categories
+
+' Notes
+note right of User : "Modèle utilisateur principal\nextendant AbstractUser"
+note right of Feed : "Gère les flux RSS\net leur configuration"
+note right of Article : "Stockage persistant\ndes articles RSS"
+note right of Collection : "Organisation des flux\npar thématique"
+note right of FeedCategory : "Hiérarchie des\ncatégories de flux"
+
+@enduml 

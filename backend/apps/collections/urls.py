@@ -34,3 +34,4 @@ urlpatterns = [
          CollectionMemberViewSet.as_view({'post': 'remove'}), 
          name='collection-members-remove'),
 ]
+

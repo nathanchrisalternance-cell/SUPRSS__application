@@ -27,7 +27,7 @@ from .permissions import (
 class AuthViewSet(viewsets.GenericViewSet):
     """ViewSet pour l'authentification"""
     
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny,]
     
     @action(detail=False, methods=['post'], serializer_class=UserCreateSerializer)
     def register(self, request):

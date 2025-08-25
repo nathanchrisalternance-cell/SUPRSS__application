@@ -44,12 +44,13 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_filters',
     'celery',
+    'mptt',
     
     'apps.accounts.apps.AccountsConfig',
     'apps.collections.apps.CollectionsConfig',
-    # 'apps.feeds.apps.FeedsAppConfig',
-    # 'apps.categories.apps.CategoriesAppConfig',
-    # 'apps.articles.apps.ArticlesAppConfig',
+    'apps.feeds.apps.FeedsConfig',
+    'apps.articles.apps.ArticlesAppConfig',
+    'apps.categories.apps.CategoriesAppConfig',
     # 'apps.interactions.apps.InteractionsAppConfig',
     # 'apps.messaging.apps.MessagingAppConfig',
     # 'apps.notifications.apps.NotificationsAppConfig',
@@ -190,3 +191,28 @@ SIMPLE_JWT = {
 
 # Custom User Model
 AUTH_USER_MODEL = 'accounts.User'
+
+# Celery Configuration
+CELERY_BROKER_URL = 'memory://'
+CELERY_RESULT_BACKEND = 'rpc://'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'UTC'
+
+# Cache Configuration
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'unique-snowflake',
+    }
+}
+
+# Email Configuration (pour les invitations)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # Console pour dev
+EMAIL_HOST = 'localhost'
+EMAIL_PORT = 1025
+EMAIL_USE_TLS = False
+EMAIL_HOST_USER = ''
+EMAIL_HOST_PASSWORD = ''
+DEFAULT_FROM_EMAIL = 'noreply@suprss.com'

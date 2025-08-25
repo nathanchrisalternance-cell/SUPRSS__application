@@ -1,6 +1,10 @@
 from django.apps import AppConfig
 
 
-class FeedsAppConfig(AppConfig):
+class FeedsConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.feeds'
+    verbose_name = 'Flux RSS'
+    
+    def ready(self):
+        import apps.feeds.signals
