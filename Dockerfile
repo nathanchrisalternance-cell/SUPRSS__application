@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     libffi-dev \
     libssl-dev \
     curl \
+    netcat-openbsd \
     git \
     && rm -rf /var/lib/apt/lists/*
 

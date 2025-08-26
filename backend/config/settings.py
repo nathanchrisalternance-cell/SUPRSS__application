@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,12 +26,14 @@ SECRET_KEY = 'django-insecure-b)3pagg0=u6*s(u##_fj@1upsc8zk+35&84*y*ujnn8#$-v1=j
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'django_prometheus',
+    
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -46,6 +49,7 @@ INSTALLED_APPS = [
     'celery',
     'mptt',
     'drf_yasg',
+    'channels',
     
     'apps.accounts.apps.AccountsConfig',
     'apps.collections.apps.CollectionsConfig',
@@ -53,7 +57,7 @@ INSTALLED_APPS = [
     'apps.articles.apps.ArticlesAppConfig',
     'apps.categories.apps.CategoriesAppConfig',
     'apps.interactions.apps.InteractionsConfig',
-    # 'apps.messaging.apps.MessagingAppConfig',
+    'apps.messaging.apps.MessagingAppConfig',
     # 'apps.notifications.apps.NotificationsAppConfig',
     
     
@@ -88,6 +92,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 
 
 MIDDLEWARE = [
+    'django_prometheus.middleware.PrometheusBeforeMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -96,6 +101,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
+    'django_prometheus.middleware.PrometheusAfterMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -217,3 +224,47 @@ EMAIL_USE_TLS = False
 EMAIL_HOST_USER = ''
 EMAIL_HOST_PASSWORD = ''
 DEFAULT_FROM_EMAIL = 'noreply@suprss.com'
+
+
+LOGGING = {
+    'version': 1,  # Specifies the logging configuration schema version
+    'disable_existing_loggers': False,  # Keep default Django loggers active
+    'formatters': {
+        'verbose': {
+            'format': '{levelname} {asctime} {module} {message}',
+            'style': '{',  # Use `{}` to format log messages
+        },
+    },
+    'handlers': {
+        'file': {  # Write logs to a file
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': os.path.join(BASE_DIR, 'app.log'),  # Log file path
+            'formatter': 'verbose',  # Use the verbose format
+        },
+        'prometheus': {  # Send logs to Prometheus (custom handler)
+            'level': 'INFO',
+            'class': 'config.prometheus.PrometheusLogHandler',  # Our custom handler
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file', 'prometheus'],  # Use both file and Prometheus handlers
+            'level': 'INFO',  # Log everything INFO and above
+            'propagate': True,  # Pass log messages to parent loggers
+        },
+    },
+}
+
+# Configuration Django Channels
+ASGI_APPLICATION = 'config.asgi.application'
+
+# Configuration du backend de communication Channels
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            "hosts": [('redis', 6379)],
+        },
+    },
+}

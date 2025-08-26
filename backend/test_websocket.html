@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test WebSocket - SuprSS Messaging</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .chat-container {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .message {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .message.sent {
+            background: #d4edda;
+            text-align: right;
+        }
+        .message.received {
+            background: #f8d7da;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .typing-indicator {
+            font-style: italic;
+            color: #666;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test WebSocket - SuprSS Messaging</h1>
+    
+    <div class="chat-container">
+        <h3>Configuration</h3>
+        <div class="input-group">
+            <label for="conversationId">ID de la conversation:</label>
+            <input type="text" id="conversationId" value="test-conversation" placeholder="Entrez l'ID de la conversation">
+        </div>
+        <div class="input-group">
+            <label for="authToken">Token JWT (optionnel):</label>
+            <input type="text" id="authToken" placeholder="Entrez votre token JWT">
+        </div>
+        <button onclick="connectWebSocket()">🔌 Se connecter</button>
+        <button onclick="disconnectWebSocket()">🔌 Se déconnecter</button>
+    </div>
+    
+    <div class="chat-container">
+        <h3>Statut de la connexion</h3>
+        <div id="connectionStatus" class="status disconnected">Déconnecté</div>
+    </div>
+    
+    <div class="chat-container">
+        <h3>💬 Chat en temps réel</h3>
+        <div id="messages"></div>
+        <div id="typingIndicator" class="typing-indicator" style="display: none;">Quelqu'un tape...</div>
+        <div class="input-group">
+            <label for="messageInput">Message:</label>
+            <textarea id="messageInput" rows="3" placeholder="Tapez votre message..."></textarea>
+        </div>
+        <button onclick="sendMessage()">📤 Envoyer</button>
+        <button onclick="sendTypingIndicator()">⌨️ Indiquer la frappe</button>
+    </div>
+    
+    <div class="chat-container">
+        <h3>📊 Logs de débogage</h3>
+        <div id="logs"></div>
+        <button onclick="clearLogs()">🗑️ Effacer les logs</button>
+    </div>
+
+    <script>
+        let ws = null;
+        let isConnected = false;
+        
+        function log(message) {
+            const logsDiv = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logsDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+        
+        function updateConnectionStatus(connected) {
+            const statusDiv = document.getElementById('connectionStatus');
+            isConnected = connected;
+            
+            if (connected) {
+                statusDiv.textContent = 'Connecté';
+                statusDiv.className = 'status connected';
+            } else {
+                statusDiv.textContent = 'Déconnecté';
+                statusDiv.className = 'status disconnected';
+            }
+        }
+        
+        function connectWebSocket() {
+            const conversationId = document.getElementById('conversationId').value;
+            const authToken = document.getElementById('authToken').value;
+            
+            if (!conversationId) {
+                alert('Veuillez entrer un ID de conversation');
+                return;
+            }
+            
+            // Construire l'URL WebSocket
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/chat/${conversationId}/`;
+            
+            log(`Tentative de connexion à: ${wsUrl}`);
+            
+            try {
+                ws = new WebSocket(wsUrl);
+                
+                ws.onopen = function(event) {
+                    log('✅ WebSocket connecté');
+                    updateConnectionStatus(true);
+                    
+                    // Envoyer le token d'authentification si fourni
+                    if (authToken) {
+                        ws.send(JSON.stringify({
+                            type: 'auth',
+                            token: authToken
+                        }));
+                        log('🔑 Token d\'authentification envoyé');
+                    }
+                };
+                
+                ws.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        log(`📨 Message reçu: ${JSON.stringify(data)}`);
+                        
+                        handleWebSocketMessage(data);
+                    } catch (e) {
+                        log(`❌ Erreur de parsing JSON: ${e.message}`);
+                    }
+                };
+                
+                ws.onclose = function(event) {
+                    log(`🔌 WebSocket fermé: ${event.code} - ${event.reason}`);
+                    updateConnectionStatus(false);
+                };
+                
+                ws.onerror = function(error) {
+                    log(`❌ Erreur WebSocket: ${error}`);
+                    updateConnectionStatus(false);
+                };
+                
+            } catch (error) {
+                log(`❌ Erreur de connexion: ${error.message}`);
+            }
+        }
+        
+        function disconnectWebSocket() {
+            if (ws) {
+                ws.close();
+                ws = null;
+                log('🔌 WebSocket déconnecté manuellement');
+            }
+        }
+        
+        function handleWebSocketMessage(data) {
+            switch (data.type) {
+                case 'connection_established':
+                    addMessage('Système', data.message, 'system');
+                    break;
+                    
+                case 'chat_message':
+                    const message = data.message;
+                    const isOwnMessage = message.sender_id === 'current-user-id'; // À adapter
+                    addMessage(message.sender, message.content, isOwnMessage ? 'sent' : 'received');
+                    break;
+                    
+                case 'user_typing':
+                    showTypingIndicator(data.username, data.is_typing);
+                    break;
+                    
+                case 'read_receipt':
+                    log(`✅ ${data.username} a lu le message ${data.message_id}`);
+                    break;
+                    
+                case 'error':
+                    log(`❌ Erreur: ${data.message}`);
+                    break;
+                    
+                default:
+                    log(`📨 Type de message inconnu: ${data.type}`);
+            }
+        }
+        
+        function addMessage(sender, content, type) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `<strong>${sender}:</strong> ${content}`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function sendMessage() {
+            if (!isConnected || !ws) {
+                alert('Veuillez d\'abord vous connecter');
+                return;
+            }
+            
+            const messageInput = document.getElementById('messageInput');
+            const content = messageInput.value.trim();
+            
+            if (!content) {
+                alert('Veuillez entrer un message');
+                return;
+            }
+            
+            const message = {
+                type: 'chat_message',
+                message: content
+            };
+            
+            ws.send(JSON.stringify(message));
+            log(`📤 Message envoyé: ${content}`);
+            
+            // Ajouter le message à l'interface
+            addMessage('Vous', content, 'sent');
+            
+            // Vider le champ de saisie
+            messageInput.value = '';
+        }
+        
+        function sendTypingIndicator() {
+            if (!isConnected || !ws) {
+                alert('Veuillez d\'abord vous connecter');
+                return;
+            }
+            
+            const message = {
+                type: 'typing',
+                is_typing: true
+            };
+            
+            ws.send(JSON.stringify(message));
+            log('⌨️ Indicateur de frappe envoyé');
+            
+            // Arrêter l'indicateur après 3 secondes
+            setTimeout(() => {
+                if (ws && isConnected) {
+                    ws.send(JSON.stringify({
+                        type: 'typing',
+                        is_typing: false
+                    }));
+                    log('⌨️ Indicateur de frappe arrêté');
+                }
+            }, 3000);
+        }
+        
+        function showTypingIndicator(username, isTyping) {
+            const indicator = document.getElementById('typingIndicator');
+            if (isTyping) {
+                indicator.textContent = `${username} tape...`;
+                indicator.style.display = 'block';
+            } else {
+                indicator.style.display = 'none';
+            }
+        }
+        
+        function clearLogs() {
+            document.getElementById('logs').innerHTML = '';
+        }
+        
+        // Gestion de la fermeture de la page
+        window.addEventListener('beforeunload', function() {
+            if (ws) {
+                ws.close();
+            }
+        });
+        
+        // Gestion de la touche Entrée pour envoyer un message
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        log('🚀 Page de test WebSocket chargée');
+    </script>
+</body>
+</html> 

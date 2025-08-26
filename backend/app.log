@@ -1,0 +1,599 @@
+INFO 2025-08-26 02:02:25,820 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 02:02:29,213 basehttp "GET /metrics/ HTTP/1.1" 200 15682
+INFO 2025-08-26 02:02:34,215 basehttp "GET /metrics/ HTTP/1.1" 200 18924
+INFO 2025-08-26 02:02:39,318 basehttp "GET /metrics/ HTTP/1.1" 200 18923
+INFO 2025-08-26 02:02:44,260 basehttp "GET /metrics/ HTTP/1.1" 200 18922
+INFO 2025-08-26 02:02:49,648 basehttp "GET /metrics/ HTTP/1.1" 200 18921
+INFO 2025-08-26 02:02:54,216 basehttp "GET /metrics/ HTTP/1.1" 200 18922
+INFO 2025-08-26 02:02:59,221 basehttp "GET /metrics/ HTTP/1.1" 200 18922
+INFO 2025-08-26 02:03:04,238 basehttp "GET /metrics/ HTTP/1.1" 200 18923
+INFO 2025-08-26 02:03:09,219 basehttp "GET /metrics/ HTTP/1.1" 200 18922
+INFO 2025-08-26 02:03:14,252 basehttp "GET /metrics/ HTTP/1.1" 200 18959
+INFO 2025-08-26 02:03:19,236 basehttp "GET /metrics/ HTTP/1.1" 200 19006
+INFO 2025-08-26 02:03:24,251 basehttp "GET /metrics/ HTTP/1.1" 200 19014
+INFO 2025-08-26 02:03:29,249 basehttp "GET /metrics/ HTTP/1.1" 200 19013
+INFO 2025-08-26 02:03:34,249 basehttp "GET /metrics/ HTTP/1.1" 200 19014
+INFO 2025-08-26 02:03:39,253 basehttp "GET /metrics/ HTTP/1.1" 200 19028
+INFO 2025-08-26 02:03:44,247 basehttp "GET /metrics/ HTTP/1.1" 200 19027
+INFO 2025-08-26 02:03:49,268 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:03:54,257 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:03:59,260 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:04,258 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:04:09,253 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:14,446 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:20,659 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:24,237 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:29,243 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:04:34,445 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:04:39,240 basehttp "GET /metrics/ HTTP/1.1" 200 19013
+INFO 2025-08-26 02:04:44,257 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:04:49,251 basehttp "GET /metrics/ HTTP/1.1" 200 19030
+INFO 2025-08-26 02:04:54,253 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:04:59,257 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:05,349 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:09,260 basehttp "GET /metrics/ HTTP/1.1" 200 19030
+INFO 2025-08-26 02:05:14,249 basehttp "GET /metrics/ HTTP/1.1" 200 19013
+INFO 2025-08-26 02:05:19,257 basehttp "GET /metrics/ HTTP/1.1" 200 19029
+INFO 2025-08-26 02:05:24,241 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:05:29,254 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:05:34,243 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:39,238 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:44,245 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:49,244 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:05:54,247 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:05:59,261 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:06:04,258 basehttp "GET /metrics/ HTTP/1.1" 200 19015
+INFO 2025-08-26 02:06:09,276 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:06:14,249 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:06:19,374 basehttp "GET /metrics/ HTTP/1.1" 200 19017
+INFO 2025-08-26 02:06:24,251 basehttp "GET /metrics/ HTTP/1.1" 200 19015
+INFO 2025-08-26 02:06:29,242 basehttp "GET /metrics/ HTTP/1.1" 200 19016
+INFO 2025-08-26 02:08:51,910 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 02:08:57,355 basehttp "GET /metrics HTTP/1.1" 200 15715
+INFO 2025-08-26 02:09:02,376 basehttp "GET /metrics HTTP/1.1" 200 19369
+INFO 2025-08-26 02:09:07,345 basehttp "GET /metrics HTTP/1.1" 200 19370
+INFO 2025-08-26 02:09:12,339 basehttp "GET /metrics HTTP/1.1" 200 19357
+INFO 2025-08-26 02:09:17,341 basehttp "GET /metrics HTTP/1.1" 200 19356
+INFO 2025-08-26 02:09:22,348 basehttp "GET /metrics HTTP/1.1" 200 19354
+INFO 2025-08-26 02:09:27,374 basehttp "GET /metrics HTTP/1.1" 200 19355
+INFO 2025-08-26 02:09:32,356 basehttp "GET /metrics HTTP/1.1" 200 19355
+INFO 2025-08-26 02:09:37,357 basehttp "GET /metrics HTTP/1.1" 200 19354
+INFO 2025-08-26 02:09:42,346 basehttp "GET /metrics HTTP/1.1" 200 19393
+INFO 2025-08-26 02:09:47,349 basehttp "GET /metrics HTTP/1.1" 200 19446
+INFO 2025-08-26 02:09:52,355 basehttp "GET /metrics HTTP/1.1" 200 19459
+INFO 2025-08-26 02:09:57,342 basehttp "GET /metrics HTTP/1.1" 200 19448
+INFO 2025-08-26 02:10:02,346 basehttp "GET /metrics HTTP/1.1" 200 19447
+INFO 2025-08-26 02:10:07,339 basehttp "GET /metrics HTTP/1.1" 200 19449
+INFO 2025-08-26 02:10:10,111 basehttp "GET /swagger/ HTTP/1.1" 200 2459
+INFO 2025-08-26 02:10:10,222 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,225 basehttp "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,226 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,231 basehttp "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,231 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,233 basehttp "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,235 basehttp "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:10,534 basehttp "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 304 0
+INFO 2025-08-26 02:10:11,046 basehttp "GET /swagger/?format=openapi HTTP/1.1" 200 222932
+INFO 2025-08-26 02:10:12,351 basehttp "GET /metrics HTTP/1.1" 200 22522
+INFO 2025-08-26 02:10:17,365 basehttp "GET /metrics HTTP/1.1" 200 22535
+ERROR 2025-08-26 02:10:19,400 log Internal Server Error: /api/v1/activities/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/mixins.py", line 40, in list
+    page = self.paginate_queryset(queryset)
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/generics.py", line 175, in paginate_queryset
+    return self.paginator.paginate_queryset(queryset, self.request, view=self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/rest_framework/pagination.py", line 211, in paginate_queryset
+    self.page = paginator.page(page_number)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/core/paginator.py", line 89, in page
+    number = self.validate_number(number)
+  File "/usr/local/lib/python3.13/site-packages/django/core/paginator.py", line 70, in validate_number
+    if number > self.num_pages:
+                ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/core/paginator.py", line 116, in num_pages
+    if self.count == 0 and not self.allow_empty_first_page:
+       ^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/core/paginator.py", line 110, in count
+    return c()
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/query.py", line 604, in count
+    return self.query.get_count(using=self.db)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/query.py", line 644, in get_count
+    return obj.get_aggregation(using, {"__count": Count("*")})["__count"]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/query.py", line 626, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 1610, in execute_sql
+    sql, params = self.as_sql()
+                  ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 794, in as_sql
+    self.compile(self.where) if self.where is not None else ("", [])
+    ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 577, in compile
+    sql, params = node.as_sql(self, self.connection)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/where.py", line 151, in as_sql
+    sql, params = compiler.compile(child)
+                  ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 577, in compile
+    sql, params = node.as_sql(self, self.connection)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/where.py", line 151, in as_sql
+    sql, params = compiler.compile(child)
+                  ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/sql/compiler.py", line 577, in compile
+    sql, params = node.as_sql(self, self.connection)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/django/db/models/fields/json.py", line 170, in as_sql
+    raise NotSupportedError(
+        "contains lookup is not supported on this database backend."
+    )
+django.db.utils.NotSupportedError: contains lookup is not supported on this database backend.
+ERROR 2025-08-26 02:10:19,409 basehttp "GET /api/v1/activities/ HTTP/1.1" 500 21083
+INFO 2025-08-26 02:10:22,355 basehttp "GET /metrics HTTP/1.1" 200 26256
+INFO 2025-08-26 02:10:27,352 basehttp "GET /metrics HTTP/1.1" 200 26256
+INFO 2025-08-26 02:10:32,345 basehttp "GET /metrics HTTP/1.1" 200 26255
+INFO 2025-08-26 02:10:37,352 basehttp "GET /metrics HTTP/1.1" 200 26255
+INFO 2025-08-26 02:10:42,352 basehttp "GET /metrics HTTP/1.1" 200 26256
+INFO 2025-08-26 02:10:47,369 basehttp "GET /metrics HTTP/1.1" 200 26255
+INFO 2025-08-26 02:10:52,353 basehttp "GET /metrics HTTP/1.1" 200 26255
+INFO 2025-08-26 02:10:57,362 basehttp "GET /metrics HTTP/1.1" 200 26269
+INFO 2025-08-26 02:11:02,362 basehttp "GET /metrics HTTP/1.1" 200 26256
+INFO 2025-08-26 02:11:07,354 basehttp "GET /metrics HTTP/1.1" 200 26255
+INFO 2025-08-26 02:11:10,656 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:12,380 basehttp "GET /metrics HTTP/1.1" 200 28872
+INFO 2025-08-26 02:11:15,429 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:16,108 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:16,386 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:16,648 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:16,984 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:17,241 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:17,345 basehttp "GET /metrics HTTP/1.1" 200 28876
+INFO 2025-08-26 02:11:17,859 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:18,164 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:18,423 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:18,674 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:19,059 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:19,332 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:19,603 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:19,863 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:20,120 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:20,381 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:20,716 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:21,043 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:21,296 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:11:22,343 basehttp "GET /metrics HTTP/1.1" 200 28915
+INFO 2025-08-26 02:11:27,357 basehttp "GET /metrics HTTP/1.1" 200 28902
+INFO 2025-08-26 02:11:32,357 basehttp "GET /metrics HTTP/1.1" 200 28901
+INFO 2025-08-26 02:11:37,352 basehttp "GET /metrics HTTP/1.1" 200 28908
+INFO 2025-08-26 02:11:42,359 basehttp "GET /metrics HTTP/1.1" 200 28906
+INFO 2025-08-26 02:11:47,355 basehttp "GET /metrics HTTP/1.1" 200 28921
+INFO 2025-08-26 02:11:52,349 basehttp "GET /metrics HTTP/1.1" 200 28909
+INFO 2025-08-26 02:11:57,346 basehttp "GET /metrics HTTP/1.1" 200 28907
+INFO 2025-08-26 02:12:02,352 basehttp "GET /metrics HTTP/1.1" 200 28908
+INFO 2025-08-26 02:12:07,351 basehttp "GET /metrics HTTP/1.1" 200 28909
+INFO 2025-08-26 02:12:12,351 basehttp "GET /metrics HTTP/1.1" 200 28906
+INFO 2025-08-26 02:12:17,343 basehttp "GET /metrics HTTP/1.1" 200 28908
+INFO 2025-08-26 02:12:22,361 basehttp "GET /metrics HTTP/1.1" 200 28908
+INFO 2025-08-26 02:12:27,345 basehttp "GET /metrics HTTP/1.1" 200 28908
+INFO 2025-08-26 02:12:32,354 basehttp "GET /metrics HTTP/1.1" 200 28921
+INFO 2025-08-26 02:12:37,347 basehttp "GET /metrics HTTP/1.1" 200 28907
+INFO 2025-08-26 02:12:39,343 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:12:42,355 basehttp "GET /metrics HTTP/1.1" 200 28907
+INFO 2025-08-26 02:12:47,346 basehttp "GET /metrics HTTP/1.1" 200 28905
+INFO 2025-08-26 02:12:52,351 basehttp "GET /metrics HTTP/1.1" 200 28907
+INFO 2025-08-26 02:12:55,742 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:12:57,348 basehttp "GET /metrics HTTP/1.1" 200 31659
+INFO 2025-08-26 02:12:58,608 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:12:58,954 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:12:59,330 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:12:59,693 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:13:00,038 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:13:00,352 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:13:02,366 basehttp "GET /metrics HTTP/1.1" 200 31658
+INFO 2025-08-26 02:13:07,349 basehttp "GET /metrics HTTP/1.1" 200 31661
+INFO 2025-08-26 02:13:12,352 basehttp "GET /metrics HTTP/1.1" 200 31647
+INFO 2025-08-26 02:13:17,381 basehttp "GET /metrics HTTP/1.1" 200 31660
+INFO 2025-08-26 02:13:22,362 basehttp "GET /metrics HTTP/1.1" 200 31646
+INFO 2025-08-26 02:13:27,360 basehttp "GET /metrics HTTP/1.1" 200 31661
+INFO 2025-08-26 02:13:32,353 basehttp "GET /metrics HTTP/1.1" 200 31646
+INFO 2025-08-26 02:13:37,348 basehttp "GET /metrics HTTP/1.1" 200 31646
+INFO 2025-08-26 02:13:42,341 basehttp "GET /metrics HTTP/1.1" 200 31646
+INFO 2025-08-26 02:13:47,346 basehttp "GET /metrics HTTP/1.1" 200 31647
+INFO 2025-08-26 02:13:52,348 basehttp "GET /metrics HTTP/1.1" 200 31646
+INFO 2025-08-26 02:13:57,363 basehttp "GET /metrics HTTP/1.1" 200 31647
+INFO 2025-08-26 02:14:02,341 basehttp "GET /metrics HTTP/1.1" 200 31662
+INFO 2025-08-26 02:14:07,352 basehttp "GET /metrics HTTP/1.1" 200 31647
+INFO 2025-08-26 02:14:12,358 basehttp "GET /metrics HTTP/1.1" 200 31647
+INFO 2025-08-26 02:14:17,349 basehttp "GET /metrics HTTP/1.1" 200 31661
+INFO 2025-08-26 02:14:22,363 basehttp "GET /metrics HTTP/1.1" 200 31662
+INFO 2025-08-26 02:14:27,350 basehttp "GET /metrics HTTP/1.1" 200 31648
+INFO 2025-08-26 02:14:32,359 basehttp "GET /metrics HTTP/1.1" 200 31648
+INFO 2025-08-26 02:14:37,364 basehttp "GET /metrics HTTP/1.1" 200 31682
+INFO 2025-08-26 02:14:42,348 basehttp "GET /metrics HTTP/1.1" 200 31709
+INFO 2025-08-26 02:14:47,355 basehttp "GET /metrics HTTP/1.1" 200 31717
+INFO 2025-08-26 02:14:52,359 basehttp "GET /metrics HTTP/1.1" 200 31716
+INFO 2025-08-26 02:14:57,346 basehttp "GET /metrics HTTP/1.1" 200 31730
+INFO 2025-08-26 02:15:02,346 basehttp "GET /metrics HTTP/1.1" 200 31730
+INFO 2025-08-26 02:15:07,356 basehttp "GET /metrics HTTP/1.1" 200 31715
+INFO 2025-08-26 02:15:12,355 basehttp "GET /metrics HTTP/1.1" 200 31729
+INFO 2025-08-26 02:15:17,353 basehttp "GET /metrics HTTP/1.1" 200 31718
+INFO 2025-08-26 02:15:22,369 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:15:27,363 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:15:32,346 basehttp "GET /metrics HTTP/1.1" 200 31718
+INFO 2025-08-26 02:15:37,364 basehttp "GET /metrics HTTP/1.1" 200 31718
+INFO 2025-08-26 02:15:42,342 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:15:47,356 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:15:52,355 basehttp "GET /metrics HTTP/1.1" 200 31718
+INFO 2025-08-26 02:15:57,343 basehttp "GET /metrics HTTP/1.1" 200 31732
+INFO 2025-08-26 02:16:02,349 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:16:07,340 basehttp "GET /metrics HTTP/1.1" 200 31720
+INFO 2025-08-26 02:16:12,348 basehttp "GET /metrics HTTP/1.1" 200 31720
+INFO 2025-08-26 02:16:17,339 basehttp "GET /metrics HTTP/1.1" 200 31721
+INFO 2025-08-26 02:16:22,352 basehttp "GET /metrics HTTP/1.1" 200 31720
+INFO 2025-08-26 02:16:27,355 basehttp "GET /metrics HTTP/1.1" 200 31721
+INFO 2025-08-26 02:16:32,351 basehttp "GET /metrics HTTP/1.1" 200 31732
+INFO 2025-08-26 02:16:37,343 basehttp "GET /metrics HTTP/1.1" 200 31721
+INFO 2025-08-26 02:16:42,353 basehttp "GET /metrics HTTP/1.1" 200 31719
+INFO 2025-08-26 02:16:47,339 basehttp "GET /metrics HTTP/1.1" 200 31720
+INFO 2025-08-26 02:16:52,341 basehttp "GET /metrics HTTP/1.1" 200 31733
+INFO 2025-08-26 02:16:57,376 basehttp "GET /metrics HTTP/1.1" 200 31718
+INFO 2025-08-26 02:17:02,349 basehttp "GET /metrics HTTP/1.1" 200 31721
+INFO 2025-08-26 02:17:07,342 basehttp "GET /metrics HTTP/1.1" 200 31721
+INFO 2025-08-26 02:17:12,359 basehttp "GET /metrics HTTP/1.1" 200 31733
+INFO 2025-08-26 02:17:17,342 basehttp "GET /metrics HTTP/1.1" 200 31736
+INFO 2025-08-26 02:17:22,352 basehttp "GET /metrics HTTP/1.1" 200 31738
+INFO 2025-08-26 02:17:27,342 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:17:32,344 basehttp "GET /metrics HTTP/1.1" 200 31752
+INFO 2025-08-26 02:17:37,343 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:17:42,351 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:17:47,352 basehttp "GET /metrics HTTP/1.1" 200 31737
+INFO 2025-08-26 02:17:52,337 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:17:57,355 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:18:02,342 basehttp "GET /metrics HTTP/1.1" 200 31737
+INFO 2025-08-26 02:18:07,338 basehttp "GET /metrics HTTP/1.1" 200 31736
+INFO 2025-08-26 02:18:12,348 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:18:17,345 basehttp "GET /metrics HTTP/1.1" 200 31738
+INFO 2025-08-26 02:18:22,337 basehttp "GET /metrics HTTP/1.1" 200 31739
+INFO 2025-08-26 02:18:27,359 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:18:32,352 basehttp "GET /metrics HTTP/1.1" 200 31741
+INFO 2025-08-26 02:18:37,365 basehttp "GET /metrics HTTP/1.1" 200 31740
+INFO 2025-08-26 02:18:42,353 basehttp "GET /metrics HTTP/1.1" 200 31754
+INFO 2025-08-26 02:18:44,335 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:45,266 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:46,015 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:46,616 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:46,949 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:47,223 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:47,339 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:18:47,523 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:48,068 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:48,730 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:49,287 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:49,789 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:50,284 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:50,694 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:51,079 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:51,492 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:51,837 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:52,193 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:52,323 basehttp "GET /metrics HTTP/1.1" 200 31755
+INFO 2025-08-26 02:18:52,571 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:53,007 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:53,302 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:53,597 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:54,024 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:54,437 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:54,768 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:55,148 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:55,527 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:55,827 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:56,185 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:56,490 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:56,838 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:57,214 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:18:57,315 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:18:57,556 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:19:02,331 basehttp "GET /metrics HTTP/1.1" 200 31756
+INFO 2025-08-26 02:19:07,328 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:19:12,325 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:19:17,323 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:19:22,316 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:19:27,309 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:19:32,310 basehttp "GET /metrics HTTP/1.1" 200 31756
+INFO 2025-08-26 02:19:37,310 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:19:42,314 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:19:47,308 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:19:52,313 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:19:57,306 basehttp "GET /metrics HTTP/1.1" 200 31756
+INFO 2025-08-26 02:20:02,305 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:07,305 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:20:12,307 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:17,306 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:22,337 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:27,315 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:32,313 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:37,307 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:20:42,323 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:20:47,305 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:20:52,311 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:20:57,303 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:21:02,324 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:21:07,307 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:21:12,312 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:21:17,305 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:21:22,320 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:21:27,305 basehttp "GET /metrics HTTP/1.1" 200 31756
+INFO 2025-08-26 02:21:32,304 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:21:37,303 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:21:42,355 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:21:47,308 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:21:52,341 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:21:57,311 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:22:02,311 basehttp "GET /metrics HTTP/1.1" 200 31769
+INFO 2025-08-26 02:22:07,325 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:22:12,306 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:22:17,304 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:22:22,319 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:22:27,302 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:22:32,309 basehttp "GET /metrics HTTP/1.1" 200 31773
+INFO 2025-08-26 02:22:37,305 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:22:42,317 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:22:47,302 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:22:52,318 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:22:57,310 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:23:02,304 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:23:07,305 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:23:12,318 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:23:17,304 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:23:22,316 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:23:27,307 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:23:32,311 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:23:37,308 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:23:42,321 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:23:47,304 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:23:52,317 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:23:57,322 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:24:02,309 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:24:07,305 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:24:12,295 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:24:17,306 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:24:22,318 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:24:27,302 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:24:32,302 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:24:37,303 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:24:42,316 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:24:47,298 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:24:52,318 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:24:57,302 basehttp "GET /metrics HTTP/1.1" 200 31760
+INFO 2025-08-26 02:25:02,308 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:25:07,312 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:25:12,303 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:25:17,301 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:25:22,318 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:25:27,313 basehttp "GET /metrics HTTP/1.1" 200 31760
+INFO 2025-08-26 02:25:32,342 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:25:37,318 basehttp "GET /metrics HTTP/1.1" 200 31769
+INFO 2025-08-26 02:25:42,305 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:25:47,330 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:25:52,314 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:25:57,300 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:02,305 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:07,308 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:12,306 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:17,300 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:26:22,329 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:26:27,300 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:32,316 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:26:35,763 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:36,544 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:37,246 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:37,295 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:26:37,922 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:38,555 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:38,834 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:39,145 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:39,924 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:40,262 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:40,536 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:40,813 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:41,098 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:41,391 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:41,657 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:42,042 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:42,298 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:42,312 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:42,576 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:42,850 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:43,138 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:43,503 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:43,779 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:44,084 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:44,393 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:26:47,311 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:52,312 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:26:57,323 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:02,313 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:07,316 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:12,306 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:17,296 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:27:22,336 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:27:27,299 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:32,303 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:27:37,308 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:27:42,316 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:27:47,310 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:27:52,314 basehttp "GET /metrics HTTP/1.1" 200 31760
+INFO 2025-08-26 02:27:57,319 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:28:02,297 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:28:07,309 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:28:12,314 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:28:17,309 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:28:22,314 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:28:27,307 basehttp "GET /metrics HTTP/1.1" 200 31772
+INFO 2025-08-26 02:28:32,294 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:28:37,306 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:28:42,301 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:28:47,301 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:28:52,308 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:28:57,306 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:29:02,307 basehttp "GET /metrics HTTP/1.1" 200 31756
+INFO 2025-08-26 02:29:07,319 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:29:12,316 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:29:17,299 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:29:22,306 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:29:27,306 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:29:32,302 basehttp "GET /metrics HTTP/1.1" 200 31769
+INFO 2025-08-26 02:29:37,305 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:29:42,309 basehttp "GET /metrics HTTP/1.1" 200 31769
+INFO 2025-08-26 02:29:47,295 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:29:52,314 basehttp "GET /metrics HTTP/1.1" 200 31770
+INFO 2025-08-26 02:29:57,292 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:30:02,310 basehttp "GET /metrics HTTP/1.1" 200 31757
+INFO 2025-08-26 02:30:07,299 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:12,294 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:17,295 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:22,317 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:27,298 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:32,302 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:37,312 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:42,303 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:47,296 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:52,311 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:30:57,294 basehttp "GET /metrics HTTP/1.1" 200 31758
+INFO 2025-08-26 02:31:01,037 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:31:02,298 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:31:04,663 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:05,707 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:05,990 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:06,299 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:06,685 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:06,993 basehttp "GET /api/v1/articles/ HTTP/1.1" 200 762
+INFO 2025-08-26 02:31:07,300 basehttp "GET /metrics HTTP/1.1" 200 31771
+INFO 2025-08-26 02:31:12,302 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:31:17,298 basehttp "GET /metrics HTTP/1.1" 200 31759
+INFO 2025-08-26 02:31:20,780 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:22,296 basehttp "GET /metrics HTTP/1.1" 200 34715
+INFO 2025-08-26 02:31:24,534 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:25,099 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:25,413 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:25,690 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:26,040 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:26,786 basehttp "GET /api/v1/bookmarks/ HTTP/1.1" 200 52
+INFO 2025-08-26 02:31:27,295 basehttp "GET /metrics HTTP/1.1" 200 34712
+INFO 2025-08-26 02:31:30,779 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:31:31,632 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:31:32,297 basehttp "GET /metrics HTTP/1.1" 200 34718
+INFO 2025-08-26 02:31:37,323 basehttp "GET /metrics HTTP/1.1" 200 34717
+INFO 2025-08-26 02:31:42,303 basehttp "GET /metrics HTTP/1.1" 200 34718
+INFO 2025-08-26 02:31:47,298 basehttp "GET /metrics HTTP/1.1" 200 34717
+INFO 2025-08-26 02:31:52,300 basehttp "GET /metrics HTTP/1.1" 200 34716
+INFO 2025-08-26 02:31:57,306 basehttp "GET /metrics HTTP/1.1" 200 34715
+INFO 2025-08-26 02:32:02,311 basehttp "GET /metrics HTTP/1.1" 200 34729
+INFO 2025-08-26 02:32:07,294 basehttp "GET /metrics HTTP/1.1" 200 34729
+INFO 2025-08-26 02:32:12,309 basehttp "GET /metrics HTTP/1.1" 200 34715
+INFO 2025-08-26 02:32:17,325 basehttp "GET /metrics HTTP/1.1" 200 34716
+INFO 2025-08-26 02:32:22,303 basehttp "GET /metrics HTTP/1.1" 200 34715
+INFO 2025-08-26 02:32:27,301 basehttp "GET /metrics HTTP/1.1" 200 34729
+INFO 2025-08-26 02:32:28,596 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:32:29,537 basehttp "GET /api/v1/categories/ HTTP/1.1" 200 876
+INFO 2025-08-26 02:32:32,301 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:32:37,301 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:32:42,308 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:32:47,309 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:32:52,308 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:32:57,307 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:33:02,332 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:33:07,312 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:12,307 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:17,332 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:33:22,309 basehttp "GET /metrics HTTP/1.1" 200 34732
+INFO 2025-08-26 02:33:27,300 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:32,295 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:33:37,298 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:42,305 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:47,315 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:33:52,304 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:33:57,296 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:34:02,335 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:07,296 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:34:12,316 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:17,300 basehttp "GET /metrics HTTP/1.1" 200 34717
+INFO 2025-08-26 02:34:22,307 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:27,302 basehttp "GET /metrics HTTP/1.1" 200 34718
+INFO 2025-08-26 02:34:32,293 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:37,299 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:42,310 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:34:47,315 basehttp "GET /metrics HTTP/1.1" 200 34718
+INFO 2025-08-26 02:34:52,299 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:34:57,292 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:35:02,300 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:35:07,296 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:35:12,309 basehttp "GET /metrics HTTP/1.1" 200 34722
+INFO 2025-08-26 02:35:17,304 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:35:22,303 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:35:27,294 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:35:32,306 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:35:37,302 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:35:42,304 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:35:47,292 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:35:52,297 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:35:57,307 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:02,294 basehttp "GET /metrics HTTP/1.1" 200 34719
+INFO 2025-08-26 02:36:07,301 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:12,291 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:17,301 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:22,297 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:36:27,291 basehttp "GET /metrics HTTP/1.1" 200 34722
+INFO 2025-08-26 02:36:32,296 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:37,345 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:42,300 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:36:47,302 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:36:52,308 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:36:57,343 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:37:02,297 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:37:07,284 basehttp "GET /metrics HTTP/1.1" 200 34720
+INFO 2025-08-26 02:37:12,285 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 02:37:17,287 basehttp "GET /metrics HTTP/1.1" 200 34732
+INFO 2025-08-26 02:37:22,292 basehttp "GET /metrics HTTP/1.1" 200 34733
+INFO 2025-08-26 02:37:27,297 basehttp "GET /metrics HTTP/1.1" 200 34721
+INFO 2025-08-26 03:05:39,562 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 03:13:56,401 autoreload /app/config/urls.py changed, reloading.
+INFO 2025-08-26 03:13:59,941 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 03:14:03,899 autoreload /app/config/settings.py changed, reloading.
+INFO 2025-08-26 03:14:06,679 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 03:14:21,891 autoreload /app/config/settings.py changed, reloading.
+INFO 2025-08-26 03:14:24,266 autoreload Watching for file changes with StatReloader
+WARNING 2025-08-26 03:14:52,135 log Unauthorized: /api/v1/conversations/
+WARNING 2025-08-26 03:14:52,138 basehttp "GET /api/v1/conversations/ HTTP/1.1" 401 58
+WARNING 2025-08-26 03:14:58,237 log Unauthorized: /api/v1/messages/
+WARNING 2025-08-26 03:14:58,239 basehttp "GET /api/v1/messages/ HTTP/1.1" 401 58
+INFO 2025-08-26 03:16:06,492 autoreload /app/config/settings.py changed, reloading.
+INFO 2025-08-26 03:16:09,443 autoreload Watching for file changes with StatReloader
+INFO 2025-08-26 03:16:20,890 autoreload /app/config/settings.py changed, reloading.
+INFO 2025-08-26 03:16:23,518 autoreload Watching for file changes with StatReloader

@@ -4,6 +4,18 @@ from django.urls import path, include, re_path
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
+from django_prometheus import exports
+
+
+from prometheus_client import generate_latest
+from django.http import HttpResponse
+
+
+def metrics_view(request):
+    """Expose Prometheus metrics, including log counters."""
+    metrics = generate_latest()  # Generate all Prometheus metrics
+    return HttpResponse(metrics, content_type='text/plain')
+
 
 # Configuration de la documentation Swagger
 schema_view = get_schema_view(
@@ -120,6 +132,7 @@ urlpatterns = [
     path('api/v1/', include('apps.articles.urls')),
     path('api/v1/', include('apps.categories.urls')),
     path('api/v1/', include('apps.interactions.urls')),
+    path('api/v1/', include('apps.messaging.urls')),
     
     # Documentation Swagger/OpenAPI
     re_path(r'^swagger(?P<format>\.json|\.yaml)$', 
@@ -127,4 +140,8 @@ urlpatterns = [
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
     path('api/docs/', schema_view.with_ui('swagger', cache_timeout=0), name='api-docs'),
+    
+    # path('metrics/', exports.ExportToDjangoView, name='prometheus-metrics'),
+    path('', include('django_prometheus.urls')),
+    path('metrics/', metrics_view, name='metrics'),
 ]
