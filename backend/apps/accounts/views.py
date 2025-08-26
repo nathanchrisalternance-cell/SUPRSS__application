@@ -307,6 +307,10 @@ class UserPreferencesViewSet(viewsets.ModelViewSet):
     permission_classes = [IsUserOrReadOnly]
     
     def get_queryset(self):
+        # Gérer le cas Swagger
+        if getattr(self, 'swagger_fake_view', False):
+            return self.queryset.model.objects.none()
+        
         return UserPreferences.objects.filter(user=self.request.user)
     
     def perform_create(self, serializer):

@@ -45,13 +45,14 @@ INSTALLED_APPS = [
     'django_filters',
     'celery',
     'mptt',
+    'drf_yasg',
     
     'apps.accounts.apps.AccountsConfig',
     'apps.collections.apps.CollectionsConfig',
     'apps.feeds.apps.FeedsConfig',
     'apps.articles.apps.ArticlesAppConfig',
     'apps.categories.apps.CategoriesAppConfig',
-    # 'apps.interactions.apps.InteractionsAppConfig',
+    'apps.interactions.apps.InteractionsConfig',
     # 'apps.messaging.apps.MessagingAppConfig',
     # 'apps.notifications.apps.NotificationsAppConfig',
     

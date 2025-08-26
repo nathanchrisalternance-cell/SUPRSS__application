@@ -405,6 +405,10 @@ class CategoryHierarchyViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated, CategoryHierarchyPermission]
     
     def get_queryset(self):
+        # Gérer le cas Swagger
+        if getattr(self, 'swagger_fake_view', False):
+            return self.queryset.model.objects.none()
+        
         return CategoryHierarchy.objects.select_related('parent', 'child')
     
     def get_serializer_class(self):

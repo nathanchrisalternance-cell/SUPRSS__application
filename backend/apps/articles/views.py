@@ -470,6 +470,10 @@ class ArticleInteractionViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
     
     def get_queryset(self):
+        # Gérer le cas Swagger
+        if getattr(self, 'swagger_fake_view', False):
+            return self.queryset.model.objects.none()
+        
         return ArticleInteraction.objects.filter(user=self.request.user)
     
     def perform_create(self, serializer):
@@ -486,6 +490,10 @@ class ArticleCommentViewSet(viewsets.ModelViewSet):
     ordering = ['created_at']
     
     def get_queryset(self):
+        # Gérer le cas Swagger
+        if getattr(self, 'swagger_fake_view', False):
+            return self.queryset.model.objects.none()
+        
         return ArticleComment.objects.select_related('user', 'article', 'parent_comment').prefetch_related('replies')
     
     def get_permissions(self):

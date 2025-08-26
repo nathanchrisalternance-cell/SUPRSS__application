@@ -1,0 +1,167 @@
+# Docker Compose pour SuprSS - Version simplifiée sans Nginx
+
+services:
+  # Service principal Django
+  web:
+    build: .
+    container_name: suprss_web
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
+      - logs_volume:/app/logs
+    environment:
+      - DEBUG=True
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - DATABASE_URL=postgresql://suprss:suprss_password@db:5432/suprss_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=your-secret-key-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - DB_HOST=db
+      - REDIS_HOST=redis
+      - CREATE_SUPERUSER=true
+    depends_on:
+      - db
+      - redis
+    networks:
+      - suprss_network
+    command: python manage.py runserver 0.0.0.0:8000
+
+  # Service Celery pour les tâches asynchrones
+  celery:
+    build: .
+    container_name: suprss_celery
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
+      - logs_volume:/app/logs
+    environment:
+      - DEBUG=False
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - DATABASE_URL=postgresql://suprss:suprss_password@db:5432/suprss_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=your-secret-key-change-in-production
+      - DB_HOST=db
+      - REDIS_HOST=redis
+    depends_on:
+      - db
+      - redis
+    networks:
+      - suprss_network
+    command: celery -A config worker --loglevel=info
+
+  # Service Celery Beat pour les tâches planifiées
+  celery-beat:
+    build: .
+    container_name: suprss_celery_beat
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
+      - logs_volume:/app/logs
+    environment:
+      - DEBUG=False
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - DATABASE_URL=postgresql://suprss:suprss_password@db:5432/suprss_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=your-secret-key-change-in-production
+      - DB_HOST=db
+      - REDIS_HOST=redis
+    depends_on:
+      - db
+      - redis
+    networks:
+      - suprss_network
+    command: celery -A config beat --loglevel=info
+
+  # Service Celery Flower pour la surveillance
+  flower:
+    build: .
+    container_name: suprss_flower
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=False
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - DATABASE_URL=postgresql://suprss:suprss_password@db:5432/suprss_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - SECRET_KEY=your-secret-key-change-in-production
+      - DB_HOST=db
+      - REDIS_HOST=redis
+    depends_on:
+      - db
+      - redis
+    networks:
+      - suprss_network
+    command: celery -A config flower --port=5555
+
+  # Base de données PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: suprss_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=suprss_db
+      - POSTGRES_USER=suprss
+      - POSTGRES_PASSWORD=suprss_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - suprss_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U suprss -d suprss_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Cache Redis
+  redis:
+    image: redis:7-alpine
+    container_name: suprss_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - suprss_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  static_volume:
+    driver: local
+  media_volume:
+    driver: local
+  logs_volume:
+    driver: local
+
+networks:
+  suprss_network:
+    driver: bridge 

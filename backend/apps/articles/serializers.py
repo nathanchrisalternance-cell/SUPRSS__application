@@ -16,6 +16,7 @@ class UserMinimalSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'username', 'email', 'first_name', 'last_name']
+        ref_name = "ArticleUserMinimal"
 
 
 class FeedMinimalSerializer(serializers.ModelSerializer):
@@ -32,6 +33,7 @@ class CategoryMinimalSerializer(serializers.ModelSerializer):
     class Meta:
         model = FeedCategory
         fields = ['id', 'name', 'description']
+        ref_name = "ArticleCategoryMinimal"
 
 
 class CollectionMinimalSerializer(serializers.ModelSerializer):
