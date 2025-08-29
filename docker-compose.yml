@@ -1,4 +1,4 @@
-# Docker Compose pour SuprSS - Version simplifiée sans Nginx
+version: "3.8"
 
 services:
   # Service principal Django
@@ -59,7 +59,7 @@ services:
       - suprss_network
     command: celery -A config worker --loglevel=info
 
-  # Service Celery Beat pour les tâches planifiées
+  # Service Celery Beat
   celery-beat:
     build: .
     container_name: suprss_celery_beat
@@ -86,7 +86,7 @@ services:
       - suprss_network
     command: celery -A config beat --loglevel=info
 
-  # Service Celery Flower pour la surveillance
+  # Service Celery Flower
   flower:
     build: .
     container_name: suprss_flower
@@ -164,4 +164,4 @@ volumes:
 
 networks:
   suprss_network:
-    driver: bridge 
+    driver: bridge

@@ -597,3 +597,30 @@ INFO 2025-08-26 03:16:06,492 autoreload /app/config/settings.py changed, reloadi
 INFO 2025-08-26 03:16:09,443 autoreload Watching for file changes with StatReloader
 INFO 2025-08-26 03:16:20,890 autoreload /app/config/settings.py changed, reloading.
 INFO 2025-08-26 03:16:23,518 autoreload Watching for file changes with StatReloader
+INFO 2025-08-28 04:52:13,946 autoreload Watching for file changes with StatReloader
+WARNING 2025-08-28 04:55:56,128 log Not Found: /
+WARNING 2025-08-28 04:55:56,129 basehttp "GET / HTTP/1.1" 404 4367
+WARNING 2025-08-28 04:55:56,222 log Not Found: /favicon.ico
+WARNING 2025-08-28 04:55:56,222 basehttp "GET /favicon.ico HTTP/1.1" 404 4418
+INFO 2025-08-28 04:56:43,246 basehttp "GET /swagger HTTP/1.1" 301 0
+INFO 2025-08-28 04:56:43,395 basehttp "GET /swagger/ HTTP/1.1" 200 2213
+INFO 2025-08-28 04:56:43,424 basehttp "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2025-08-28 04:56:43,459 basehttp "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 200 2093
+INFO 2025-08-28 04:56:43,466 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 200 145206
+INFO 2025-08-28 04:56:43,466 basehttp "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 200 56904
+INFO 2025-08-28 04:56:43,482 basehttp "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 200 15480
+INFO 2025-08-28 04:56:43,485 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 200 1046583
+INFO 2025-08-28 04:56:43,493 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 200 322863
+INFO 2025-08-28 04:56:43,846 basehttp "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 200 628
+INFO 2025-08-28 04:56:53,942 basehttp "GET /swagger/?format=openapi HTTP/1.1" 200 237043
+INFO 2025-08-28 05:02:41,406 basehttp "GET /swagger/ HTTP/1.1" 200 2213
+INFO 2025-08-28 05:02:41,434 basehttp "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,436 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,441 basehttp "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,450 basehttp "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,451 basehttp "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,451 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:41,454 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:42,019 basehttp "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 304 0
+INFO 2025-08-28 05:02:51,660 basehttp "GET /swagger/?format=openapi HTTP/1.1" 200 237043
+INFO 2025-08-29 14:59:49,461 autoreload Watching for file changes with StatReloader

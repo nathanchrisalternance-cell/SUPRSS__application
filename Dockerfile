@@ -1,7 +1,7 @@
 # Dockerfile pour SuprSS - Application de gestion de flux RSS
 FROM python:3.13-slim
 
-# Définir les variables d'environnement
+# Variables d'environnement Python
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
@@ -30,7 +30,7 @@ WORKDIR /app
 # Copier les fichiers de dépendances
 COPY backend/pyproject.toml backend/uv.lock ./
 
-# Installer uv (gestionnaire de paquets Python moderne)
+# Installer uv (gestionnaire moderne pour Python)
 RUN pip install uv
 
 # Installer les dépendances Python
@@ -42,20 +42,18 @@ COPY backend/ ./
 # Créer les répertoires nécessaires
 RUN mkdir -p /app/static /app/media /app/logs
 
-# Script de démarrage
+# Copier le script d’entrée et corriger les fins de ligne Windows (LF obligatoire)
 COPY backend/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 # Changer les permissions
 RUN chown -R suprss:suprss /app
 
-# Passer à l'utilisateur non-root
+# Passer à l’utilisateur non-root
 USER suprss
 
-# Exposer le port
+# Exposer le port Django
 EXPOSE 8000
 
-
-
-# Point d'entrée
-ENTRYPOINT ["/entrypoint.sh"] 
+# Point d’entrée
+ENTRYPOINT ["/entrypoint.sh"]

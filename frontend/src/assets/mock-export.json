@@ -1,0 +1,30 @@
+{
+  "feeds": [
+    {
+      "id": "feed-mock1",
+      "title": "Mock Feed 1",
+      "url": "https://example.com/rss.xml",
+      "description": "Un flux mock pour tester",
+      "categories": ["news", "tech"],
+      "updateFrequency": "daily",
+      "status": "active"
+    },
+    {
+      "id": "feed-mock2",
+      "title": "Mock Feed 2",
+      "url": "https://test.com/rss.xml",
+      "description": "Autre flux mock",
+      "categories": ["tech"],
+      "updateFrequency": "6h",
+      "status": "active"
+    }
+  ],
+  "collections": [
+    {
+      "id": "col-mock1",
+      "name": "Collection Test",
+      "members": [{"id": "u1", "name": "Hope", "role": "owner"}],
+      "feedIds": ["feed-mock1", "feed-mock2"]
+    }
+  ]
+}
