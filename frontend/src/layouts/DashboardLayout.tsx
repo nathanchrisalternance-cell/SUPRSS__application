@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, NavLink } from "react-router-dom";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import {
   Menu, Bell, Sun, Moon, ChevronDown,
   LogOut, Settings, Inbox, FolderOpen, Rss, Bookmark, Users2, Plus,
@@ -149,6 +149,15 @@ export default function DashboardLayout() {
     a.click();
     window.URL.revokeObjectURL(url);
   };
+
+  const navigate = useNavigate(); // Ajout pour la redirection
+  // Vérification de l'authentification au montage
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/signIn");
+    }
+  }, [navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-muted/40 to-background text-foreground">

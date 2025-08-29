@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import axios from "axios"; // Supposons que vous utilisez axios comme dans apiService.js
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const SignInPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,13 +11,14 @@ const SignInPage = () => {
   });
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+  const navigate = useNavigate(); // Hook pour la redirection
 
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
-    setErrors({ ...errors, [e.target.name]: null }); // Efface l'erreur quand l'utilisateur modifie
+    setErrors({ ...errors, [e.target.name]: null });
   };
 
   const validateForm = () => {
@@ -43,9 +44,12 @@ const SignInPage = () => {
 
     try {
       const response = await axios.post("http://localhost:8000/api/v1/auth/login/", formData);
-      console.log("Réponse du backend :", response.data); // Afficher la réponse (par ex. token)
-      setSuccess(true); // Afficher un message de succès
-      // Optionnel : Stocker le token ou rediriger (ex. : localStorage.setItem("token", response.data.token))
+      console.log("Réponse du backend :", response.data);
+      // Stocker le token (supposons que le backend renvoie { token: "..." })
+      localStorage.setItem("token", response.data.token); // Ajuster selon le champ retourné
+      setSuccess(true);
+      // Rediriger vers le tableau de bord
+      navigate("/");
     } catch (err) {
       const backendErrors = {};
       if (err.response?.data) {
@@ -209,9 +213,9 @@ const SignInPage = () => {
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-600">
-            Pas encore de compte ?{" "}
+            Pas encore de compte?{" "}
             <Link
-              to="/signup"
+              to="/signUp"
               className="text-blue-700 hover:text-blue-600 font-semibold"
             >
               S'inscrire
