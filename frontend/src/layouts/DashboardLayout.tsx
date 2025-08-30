@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import axios from "axios"; // Ajouté pour la requête de déconnexion
 
 export default function DashboardLayout() {
   const {
@@ -150,7 +151,7 @@ export default function DashboardLayout() {
     window.URL.revokeObjectURL(url);
   };
 
-  const navigate = useNavigate(); // Ajout pour la redirection
+  const navigate = useNavigate(); // Déjà présent pour la vérification d'accès
   // Vérification de l'authentification au montage
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -158,6 +159,29 @@ export default function DashboardLayout() {
       navigate("/signIn");
     }
   }, [navigate]);
+
+  // Fonction de déconnexion
+  const handleLogout = async () => {
+    const token = localStorage.getItem("token");
+    try {
+      await axios.get("http://localhost:8000/api/v1/auth/logout/", {
+        headers: {
+          Authorization: `Bearer ${token}`, // Envoi du token dans l'en-tête
+        },
+      });
+      // Supprimer le token localement après succès
+      localStorage.removeItem("token");
+      // Rediriger vers la page de connexion
+      navigate("/signIn");
+    } catch (err) {
+      console.log("Erreur lors de la déconnexion :", err);
+      // Gérer l'erreur 401 (credentials non fournis)
+      if (err.response?.status === 401) {
+        localStorage.removeItem("token"); // Forcer la déconnexion
+        navigate("/signIn");
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-muted/40 to-background text-foreground">
@@ -212,7 +236,7 @@ export default function DashboardLayout() {
                 <DropdownMenuItem className="gap-2">
                   <Settings className="h-4 w-4" /> Paramètres
                 </DropdownMenuItem>
-                <DropdownMenuItem className="gap-2 text-red-600">
+                <DropdownMenuItem className="gap-2 text-red-600" onClick={handleLogout}>
                   <LogOut className="h-4 w-4" /> Déconnexion
                 </DropdownMenuItem>
               </DropdownMenuContent>

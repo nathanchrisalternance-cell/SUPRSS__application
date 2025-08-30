@@ -922,3 +922,59 @@ Traceback (most recent call last):
            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
 django.db.utils.IntegrityError: UNIQUE constraint failed: accounts_user.username
 ERROR 2025-08-29 16:30:23,516 basehttp "POST /api/v1/auth/register/ HTTP/1.1" 500 211356
+WARNING 2025-08-29 17:02:08,994 log Method Not Allowed: /api/v1/auth/login/
+WARNING 2025-08-29 17:02:08,995 basehttp "GET /api/v1/auth/login/ HTTP/1.1" 405 8842
+INFO 2025-08-29 17:02:09,055 basehttp "GET /static/rest_framework/css/prettify.css HTTP/1.1" 200 817
+INFO 2025-08-29 17:02:09,061 basehttp "GET /static/rest_framework/css/bootstrap-tweaks.css HTTP/1.1" 200 3426
+INFO 2025-08-29 17:02:09,068 basehttp "GET /static/rest_framework/js/ajax-form.js HTTP/1.1" 200 3796
+INFO 2025-08-29 17:02:09,074 basehttp "GET /static/rest_framework/js/prettify-min.js HTTP/1.1" 200 13632
+INFO 2025-08-29 17:02:09,076 basehttp "GET /static/rest_framework/js/csrf.js HTTP/1.1" 200 1793
+INFO 2025-08-29 17:02:09,076 basehttp "GET /static/rest_framework/css/default.css HTTP/1.1" 200 1152
+INFO 2025-08-29 17:02:09,078 basehttp "GET /static/rest_framework/css/bootstrap.min.css HTTP/1.1" 200 121457
+INFO 2025-08-29 17:02:09,082 basehttp "GET /static/rest_framework/js/bootstrap.min.js HTTP/1.1" 200 39680
+INFO 2025-08-29 17:02:09,090 basehttp "GET /static/rest_framework/js/load-ajax-form.js HTTP/1.1" 200 59
+INFO 2025-08-29 17:02:09,093 basehttp "GET /static/rest_framework/js/jquery-3.7.1.min.js HTTP/1.1" 200 87533
+INFO 2025-08-29 17:02:09,095 basehttp "GET /static/rest_framework/js/default.js HTTP/1.1" 200 1268
+INFO 2025-08-29 17:02:09,108 basehttp "GET /static/rest_framework/img/grid.png HTTP/1.1" 200 1458
+WARNING 2025-08-29 17:02:09,272 log Not Found: /favicon.ico
+WARNING 2025-08-29 17:02:09,274 basehttp "GET /favicon.ico HTTP/1.1" 404 4418
+INFO 2025-08-29 17:05:50,750 basehttp "POST /api/v1/auth/register/ HTTP/1.1" 201 1382
+INFO 2025-08-29 17:07:08,709 basehttp "OPTIONS /api/v1/auth/login/ HTTP/1.1" 200 0
+INFO 2025-08-29 17:07:10,098 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1395
+INFO 2025-08-29 17:21:14,285 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1395
+INFO 2025-08-29 17:22:28,726 basehttp "OPTIONS /api/v1/auth/login/ HTTP/1.1" 200 0
+INFO 2025-08-29 17:22:29,920 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1395
+WARNING 2025-08-29 17:27:04,856 log Method Not Allowed: /api/v1/auth/login/
+WARNING 2025-08-29 17:27:04,858 basehttp "GET /api/v1/auth/login/ HTTP/1.1" 405 8842
+WARNING 2025-08-29 17:35:07,324 log Unauthorized: /api/v1/auth/logout/
+WARNING 2025-08-29 17:35:07,326 basehttp "GET /api/v1/auth/logout/ HTTP/1.1" 401 3858
+INFO 2025-08-29 17:49:22,607 basehttp "OPTIONS /api/v1/auth/logout/ HTTP/1.1" 200 0
+WARNING 2025-08-29 17:49:22,613 log Unauthorized: /api/v1/auth/logout/
+WARNING 2025-08-29 17:49:22,614 basehttp "GET /api/v1/auth/logout/ HTTP/1.1" 401 172
+INFO 2025-08-29 17:49:30,312 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1395
+INFO 2025-08-30 13:33:32,780 autoreload Watching for file changes with StatReloader
+INFO 2025-08-30 13:39:26,417 basehttp "GET /swagger/ HTTP/1.1" 200 2213
+INFO 2025-08-30 13:39:26,450 basehttp "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,454 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,456 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,456 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,457 basehttp "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,458 basehttp "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:26,460 basehttp "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2025-08-30 13:39:27,502 basehttp "GET /swagger/?format=openapi HTTP/1.1" 200 237043
+INFO 2025-08-30 14:51:31,697 basehttp "OPTIONS /api/v1/auth/login/ HTTP/1.1" 200 0
+WARNING 2025-08-30 14:51:32,292 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:51:32,293 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:51:46,399 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:51:46,402 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:52:03,395 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:52:03,396 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:52:04,049 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:52:04,050 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:52:04,473 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:52:04,474 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:52:04,671 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:52:04,671 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-30 14:52:22,386 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-30 14:52:22,387 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+INFO 2025-08-30 14:55:50,597 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1395
