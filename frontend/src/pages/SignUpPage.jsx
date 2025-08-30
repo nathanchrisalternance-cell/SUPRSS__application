@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
-import { registerUser } from "../api/apiService";
+import { Link, useNavigate } from "react-router-dom";
+import api, { auth } from "../api"; // Import api along with auth
 
 // InputField component
 const InputField = ({ icon: Icon, type, name, placeholder, value, onChange, error, required = false }) => (
@@ -87,6 +87,8 @@ const SignUpPage = () => {
   });
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate(); // Add navigation hook
 
   // Client-side validation based on Swagger spec
   const validateForm = () => {
@@ -158,9 +160,11 @@ const SignUpPage = () => {
     e.preventDefault();
     setErrors({});
     setSuccess(false);
+    setLoading(true);
 
     // Run client-side validation
     if (!validateForm()) {
+      setLoading(false);
       return;
     }
 
@@ -176,7 +180,7 @@ const SignUpPage = () => {
     };
 
     try {
-      await registerUser(userPayload);
+      await auth.registerUser(api)(userPayload); // Pass api instance
       setSuccess(true);
       // Réinitialiser les champs après une inscription réussie
       setFormData({
@@ -189,6 +193,11 @@ const SignUpPage = () => {
         bio: "",
         phone: "",
       });
+      
+      // Rediriger vers le dashboard après un court délai
+      setTimeout(() => {
+        navigate("/");
+      }, 2000);
     } catch (err) {
       // Handle backend errors
       const backendErrors = {};
@@ -208,6 +217,8 @@ const SignUpPage = () => {
       } else {
         setErrors({ general: err.message || "Erreur lors de l'inscription" });
       }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -304,14 +315,28 @@ const SignUpPage = () => {
             />
 
             {errors.general && <p className="text-red-600 text-sm">{errors.general}</p>}
-            {success && <p className="text-green-600 text-sm">Inscription réussie 🎉</p>}
+            {success && (
+              <p className="text-green-600 text-sm">
+                Inscription réussie 🎉 Redirection vers le dashboard...
+              </p>
+            )}
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center py-3 px-4 bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-[1.02]"
+              disabled={loading}
+              className="w-full flex items-center justify-center py-3 px-4 bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
-              Créer mon compte
-              <ArrowRight className="ml-2 h-4 w-4" />
+              {loading ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  Création du compte...
+                </>
+              ) : (
+                <>
+                  Créer mon compte
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </>
+              )}
             </button>
           </form>
 

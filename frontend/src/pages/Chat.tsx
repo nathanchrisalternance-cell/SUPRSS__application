@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
-import { getConversationMessages } from '../api/messagingService'; // Import the new service
+import api, { messaging } from '../api'; // Import api and messaging
 import { 
   Search, 
   Send,
@@ -86,7 +86,7 @@ const Chat = () => {
     // Fetch historical messages for the selected conversation
     const fetchMessages = async () => {
       try {
-        const response = await getConversationMessages(conversationId);
+        const response = await messaging.getConversationMessages(api)(conversationId);
         const fetchedMessages: MessageType[] = response.map((msg: any) => ({
           id: msg.id,
           sender: msg.sender.username,

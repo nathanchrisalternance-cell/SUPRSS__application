@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import api, { auth } from "@/api"; // Import api and auth
 import {
   Menu, Bell, Sun, Moon, ChevronDown,
   LogOut, Settings, Inbox, FolderOpen, Rss, Bookmark, Users2, Plus,
@@ -151,9 +152,19 @@ export default function DashboardLayout() {
   };
 
   const navigate = useNavigate(); // Ajout pour la redirection
+  
+  const handleLogout = async () => {
+    try {
+      await auth.logoutUser(api)();
+      navigate("/signIn");
+    } catch (error) {
+      console.error("Erreur lors de la déconnexion :", error);
+    }
+  };
+
   // Vérification de l'authentification au montage
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("authToken");
     if (!token) {
       navigate("/signIn");
     }
@@ -212,7 +223,7 @@ export default function DashboardLayout() {
                 <DropdownMenuItem className="gap-2">
                   <Settings className="h-4 w-4" /> Paramètres
                 </DropdownMenuItem>
-                <DropdownMenuItem className="gap-2 text-red-600">
+                <DropdownMenuItem className="gap-2 text-red-600" onClick={handleLogout}>
                   <LogOut className="h-4 w-4" /> Déconnexion
                 </DropdownMenuItem>
               </DropdownMenuContent>
