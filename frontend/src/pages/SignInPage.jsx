@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Eye, EyeOff, Mail, Lock, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api, { auth } from "@/api"; // Import centralized API service
 
 const SignInPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,6 +11,7 @@ const SignInPage = () => {
   });
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate(); // Hook pour la redirection
 
   const handleInputChange = (e) => {
@@ -37,19 +38,23 @@ const SignInPage = () => {
     e.preventDefault();
     setErrors({});
     setSuccess(false);
+    setLoading(true);
 
     if (!validateForm()) {
+      setLoading(false);
       return;
     }
 
     try {
-      const response = await axios.post("http://localhost:8000/api/v1/auth/login/", formData);
-      console.log("Réponse du backend :", response.data);
-      // Stocker le token (supposons que le backend renvoie { token: "..." })
-      localStorage.setItem("token", response.data.token); // Ajuster selon le champ retourné
+      // Use centralized API service instead of direct Axios call
+      const response = await auth.loginUser(api)(formData);
+      console.log("Réponse du backend :", response);
+      
       setSuccess(true);
-      // Rediriger vers le tableau de bord
-      navigate("/");
+      // Rediriger vers le tableau de bord après un court délai
+      setTimeout(() => {
+        navigate("/");
+      }, 1000);
     } catch (err) {
       const backendErrors = {};
       if (err.response?.data) {
@@ -61,6 +66,8 @@ const SignInPage = () => {
         backendErrors.general = "Erreur lors de la connexion. Veuillez réessayer.";
       }
       setErrors(backendErrors);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -167,10 +174,20 @@ const SignInPage = () => {
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center py-3 px-4 bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-[1.02]"
+              disabled={loading}
+              className="w-full flex items-center justify-center py-3 px-4 bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
-              Se connecter
-              <ArrowRight className="ml-2 h-4 w-4" />
+              {loading ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  Connexion en cours...
+                </>
+              ) : (
+                <>
+                  Se connecter
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </>
+              )}
             </button>
           </form>
 
@@ -222,7 +239,7 @@ const SignInPage = () => {
             </Link>
           </p>
           {errors.general && <p className="text-red-600 text-sm mt-2">{errors.general}</p>}
-          {success && <p className="text-green-600 text-sm mt-2">Connexion réussie !</p>}
+          {success && <p className="text-green-600 text-sm mt-2">Connexion réussie ! Redirection vers le dashboard...</p>}
         </div>
       </div>
     </div>

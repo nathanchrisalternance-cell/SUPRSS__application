@@ -1,7 +1,17 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "lib": ["DOM", "ES2020"], 
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+     "noEmit": true,
     "paths": {
       "@/*": ["./src/*"]
     },

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import api, { auth } from "@/api"; // Import api and auth
 import {
   Menu, Bell, Sun, Moon, ChevronDown,
   LogOut, Settings, Inbox, FolderOpen, Rss, Bookmark, Users2, Plus,
@@ -21,7 +22,6 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import axios from "axios"; // Ajouté pour la requête de déconnexion
 
 export default function DashboardLayout() {
   const {
@@ -151,37 +151,24 @@ export default function DashboardLayout() {
     window.URL.revokeObjectURL(url);
   };
 
-  const navigate = useNavigate(); // Déjà présent pour la vérification d'accès
+  const navigate = useNavigate(); // Ajout pour la redirection
+  
+  const handleLogout = async () => {
+    try {
+      await auth.logoutUser(api)();
+      navigate("/signIn");
+    } catch (error) {
+      console.error("Erreur lors de la déconnexion :", error);
+    }
+  };
+
   // Vérification de l'authentification au montage
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("authToken");
     if (!token) {
       navigate("/signIn");
     }
   }, [navigate]);
-
-  // Fonction de déconnexion
-  const handleLogout = async () => {
-    const token = localStorage.getItem("token");
-    try {
-      await axios.get("http://localhost:8000/api/v1/auth/logout/", {
-        headers: {
-          Authorization: `Bearer ${token}`, // Envoi du token dans l'en-tête
-        },
-      });
-      // Supprimer le token localement après succès
-      localStorage.removeItem("token");
-      // Rediriger vers la page de connexion
-      navigate("/signIn");
-    } catch (err) {
-      console.log("Erreur lors de la déconnexion :", err);
-      // Gérer l'erreur 401 (credentials non fournis)
-      if (err.response?.status === 401) {
-        localStorage.removeItem("token"); // Forcer la déconnexion
-        navigate("/signIn");
-      }
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-muted/40 to-background text-foreground">
