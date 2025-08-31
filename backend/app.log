@@ -1003,3 +1003,34 @@ INFO 2025-08-30 08:44:43,954 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 13
 INFO 2025-08-30 08:48:27,374 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1381
 INFO 2025-08-30 08:48:33,245 basehttp "POST /api/v1/token/blacklist/ HTTP/1.1" 200 2
 >>>>>>> 92bdaa0e4dac518815c0fa71ec48ac0a04b3bbce
+INFO 2025-08-31 18:35:38,812 autoreload Watching for file changes with StatReloader
+INFO 2025-08-31 18:38:13,879 autoreload Watching for file changes with StatReloader
+INFO 2025-08-31 18:40:51,527 basehttp "OPTIONS /api/v1/auth/login/ HTTP/1.1" 200 0
+WARNING 2025-08-31 18:40:51,942 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-31 18:40:51,942 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+WARNING 2025-08-31 18:41:08,578 log Bad Request: /api/v1/auth/login/
+WARNING 2025-08-31 18:41:08,581 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 400 82
+INFO 2025-08-31 18:44:10,602 basehttp "OPTIONS /api/v1/auth/register/ HTTP/1.1" 200 0
+INFO 2025-08-31 18:44:11,109 basehttp "POST /api/v1/auth/register/ HTTP/1.1" 201 1371
+INFO 2025-08-31 18:44:28,223 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1384
+INFO 2025-08-31 18:45:54,412 basehttp "OPTIONS /api/v1/messaging/conversations/conv-1/messages/ HTTP/1.1" 200 0
+WARNING 2025-08-31 18:45:54,423 log Not Found: /ws/chat/conv-1/
+WARNING 2025-08-31 18:45:54,443 basehttp "GET /ws/chat/conv-1/ HTTP/1.1" 404 4430
+WARNING 2025-08-31 18:45:54,497 log Not Found: /api/v1/messaging/conversations/conv-1/messages/
+WARNING 2025-08-31 18:45:54,499 basehttp "GET /api/v1/messaging/conversations/conv-1/messages/ HTTP/1.1" 404 178045
+WARNING 2025-08-31 18:45:58,358 log Not Found: /ws/chat/conv-3/
+WARNING 2025-08-31 18:45:58,359 basehttp "GET /ws/chat/conv-3/ HTTP/1.1" 404 4430
+INFO 2025-08-31 18:45:58,359 basehttp "OPTIONS /api/v1/messaging/conversations/conv-3/messages/ HTTP/1.1" 200 0
+WARNING 2025-08-31 18:45:58,386 log Not Found: /api/v1/messaging/conversations/conv-3/messages/
+WARNING 2025-08-31 18:45:58,386 basehttp "GET /api/v1/messaging/conversations/conv-3/messages/ HTTP/1.1" 404 178045
+INFO 2025-08-31 18:47:02,311 basehttp "GET /swagger/ HTTP/1.1" 200 2213
+INFO 2025-08-31 18:47:03,146 basehttp "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,148 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,149 basehttp "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,151 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,152 basehttp "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,154 basehttp "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:03,157 basehttp "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2025-08-31 18:47:04,264 basehttp "GET /swagger/?format=openapi HTTP/1.1" 200 237043
+INFO 2025-08-31 18:51:28,461 basehttp "OPTIONS /api/v1/auth/login/ HTTP/1.1" 200 0
+INFO 2025-08-31 18:51:28,883 basehttp "POST /api/v1/auth/login/ HTTP/1.1" 200 1384
