@@ -1,3 +1,4 @@
+// pages/CollectionPage.tsx
 import { JSX, useCallback, useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,166 +10,82 @@ import {
   Trash,
   ExternalLink,
 } from "lucide-react";
-
-interface Collection {
-  id: number;
-  name: string;
-  description: string;
-  tags: string[];
-  favorite: boolean;
-  itemsCount: number;
-}
-
-interface Article {
-  id: number;
-  title: string;
-  source: string;
-  tags: string[];
-  favorite: boolean;
-  read: boolean;
-  link?: string;
-}
-
-const INITIAL_COLLECTIONS: Collection[] = [
-  {
-    id: 1,
-    name: "React & Frontend",
-    description: "Articles et tutoriels sur React, Tailwind et UI/UX.",
-    tags: ["react", "ui", "frontend"],
-    favorite: true,
-    itemsCount: 3,
-  },
-  {
-    id: 2,
-    name: "Backend Java",
-    description: "Ressources autour de Spring Boot et Java moderne.",
-    tags: ["spring", "java"],
-    favorite: false,
-    itemsCount: 2,
-  },
-  {
-    id: 3,
-    name: "Design & Inspiration",
-    description: "Sources d'inspiration pour le design moderne.",
-    tags: ["design", "ux"],
-    favorite: false,
-    itemsCount: 1,
-  },
-];
-
-const INITIAL_COLLECTION_ARTICLES: Record<number, Article[]> = {
-  1: [
-    {
-      id: 101,
-      title: "Nouveau hook performant",
-      source: "React Blog",
-      tags: ["react", "hooks"],
-      favorite: false,
-      read: false,
-      link: "https://reactjs.org",
-    },
-    {
-      id: 102,
-      title: "Patterns UI modernes",
-      source: "Frontend Weekly",
-      tags: ["ui", "design"],
-      favorite: true,
-      read: true,
-      link: "https://frontend.example",
-    },
-    {
-      id: 103,
-      title: "Tailwind tips avancés",
-      source: "TailwindCSS",
-      tags: ["tailwind", "css"],
-      favorite: false,
-      read: false,
-      link: "https://tailwindcss.com",
-    },
-  ],
-  2: [
-    {
-      id: 201,
-      title: "Spring Boot 3 - Nouveautés",
-      source: "Baeldung",
-      tags: ["spring", "java"],
-      favorite: false,
-      read: false,
-      link: "https://baeldung.com",
-    },
-    {
-      id: 202,
-      title: "Construire des microservices",
-      source: "Microservices Blog",
-      tags: ["microservices"],
-      favorite: true,
-      read: true,
-      link: "https://micro.example",
-    },
-  ],
-  3: [
-    {
-      id: 301,
-      title: "Design system minimal",
-      source: "Design Daily",
-      tags: ["design", "system"],
-      favorite: false,
-      read: false,
-      link: "https://design.example",
-    },
-  ],
-};
+import CollectionModal from "@/components/CollectionModale";
+import { Collection, Article } from "@/types/collection";
+import { collectionsApi } from "@/api/collections/collections";
 
 export default function CollectionPage(): JSX.Element {
   const [collections, setCollections] = useState<Collection[]>([]);
   const [collectionArticles, setCollectionArticles] = useState<
-    Record<number, Article[]>
+    Record<string, Article[]>
   >({});
   const [selectedCollection, setSelectedCollection] =
     useState<Collection | null>(null);
   const [modalView, setModalView] = useState<"overview" | "explorer">(
     "overview"
   );
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Load initial state from localStorage or seeds
+  // Load collections from API
   useEffect(() => {
-    try {
-      const rawCols = localStorage.getItem("suprss-collections");
-      const rawMap = localStorage.getItem("suprss-collection-articles");
-      if (rawCols) {
-        setCollections(JSON.parse(rawCols));
-      } else {
-        setCollections(INITIAL_COLLECTIONS);
+   // Dans CollectionPage.tsx - modifiez la fonction loadCollections
+const loadCollections = async () => {
+  try {
+    setIsLoading(true);
+    const data = await collectionsApi.getCollections();
+    
+    if (Array.isArray(data)) {
+      setCollections(data);
+      
+      const articlesMap: Record<string, Article[]> = {};
+      for (const collection of data) {
+        if (collection.id) {
+          try {
+            const articles = await collectionsApi.getCollectionArticles(collection.id);
+            articlesMap[collection.id] = articles;
+          } catch (error) {
+            console.error(`Error loading articles for collection ${collection.id}:`, error);
+            articlesMap[collection.id] = [];
+          }
+        }
       }
-      if (rawMap) {
-        setCollectionArticles(JSON.parse(rawMap));
-      } else {
-        setCollectionArticles(INITIAL_COLLECTION_ARTICLES);
-      }
-    } catch (err) {
-      // fallback
-      setCollections(INITIAL_COLLECTIONS);
-      setCollectionArticles(INITIAL_COLLECTION_ARTICLES);
+      setCollectionArticles(articlesMap);
+    } else {
+      console.error('Expected array but got:', data);
+      setCollections([]);
     }
+  } catch (error) {
+    console.error("Error loading collections:", error);
+    // Gestion spécifique des erreurs
+    if (error.response?.status === 401) {
+      alert("Session expirée. Veuillez vous reconnecter.");
+    } else if (error.response?.status === 403) {
+      alert("Vous n'avez pas les permissions nécessaires.");
+    } else if (error.response?.status === 404) {
+      // L'endpoint /articles/ n'existe peut-être pas encore
+      setCollections(error.response.data.results || error.response.data || []);
+      setCollectionArticles({});
+    } else {
+      alert("Erreur lors du chargement des collections. Vérifiez votre connexion.");
+    }
+    setCollections([]);
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+    loadCollections();
   }, []);
 
-  // Persist changes
-  useEffect(() => {
-    try {
-      localStorage.setItem("suprss-collections", JSON.stringify(collections));
-    } catch {}
-  }, [collections]);
+  const handleCollectionCreated = (newCollection: Collection) => {
+    setCollections(prev => [newCollection, ...prev]);
+    setCollectionArticles(prev => ({ ...prev, [newCollection.id!]: [] }));
+  };
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        "suprss-collection-articles",
-        JSON.stringify(collectionArticles)
-      );
-    } catch {}
-  }, [collectionArticles]);
-
-  const toggleFavoriteCollection = useCallback((id: number) => {
+  const toggleFavoriteCollection = useCallback(async (id: string) => {
+    // This would require backend support for favorites
+    // For now, we'll just update the UI state
     setCollections((prev) =>
       prev.map((c) => (c.id === id ? { ...c, favorite: !c.favorite } : c))
     );
@@ -189,7 +106,8 @@ export default function CollectionPage(): JSX.Element {
   }, []);
 
   // Article actions within a collection
-  const toggleFavoriteArticle = (collectionId: number, articleId: number) => {
+  const toggleFavoriteArticle = async (collectionId: string, articleId: number) => {
+    // This would require backend support
     setCollectionArticles((prev) => {
       const arr = prev[collectionId] ?? [];
       const next = arr.map((a) =>
@@ -199,7 +117,8 @@ export default function CollectionPage(): JSX.Element {
     });
   };
 
-  const toggleReadArticle = (collectionId: number, articleId: number) => {
+  const toggleReadArticle = async (collectionId: string, articleId: number) => {
+    // This would require backend support
     setCollectionArticles((prev) => {
       const arr = prev[collectionId] ?? [];
       const next = arr.map((a) =>
@@ -209,63 +128,83 @@ export default function CollectionPage(): JSX.Element {
     });
   };
 
-  const addArticleToCollection = (
-    collectionId: number,
+  const addArticleToCollection = async (
+    collectionId: string,
     payload: { title: string; source?: string; tags?: string[]; link?: string }
   ) => {
-    const newArticle: Article = {
-      id: Date.now(),
-      title: payload.title,
-      source: payload.source ?? "Manuel",
-      tags: payload.tags ?? [],
-      favorite: false,
-      read: false,
-      link: payload.link,
-    };
-    setCollectionArticles((prev) => {
-      const arr = prev[collectionId]
-        ? [...prev[collectionId], newArticle]
-        : [newArticle];
-      return { ...prev, [collectionId]: arr };
-    });
-    // update count in collections
-    setCollections((prev) =>
-      prev.map((c) =>
-        c.id === collectionId
-          ? { ...c, itemsCount: (c.itemsCount || 0) + 1 }
-          : c
-      )
-    );
+    try {
+      const newArticle = await collectionsApi.addArticleToCollection(collectionId, {
+        title: payload.title,
+        source: payload.source ?? "Manuel",
+        tags: payload.tags ?? [],
+        link: payload.link,
+        favorite: false,
+        read: false,
+      });
+      
+      setCollectionArticles((prev) => {
+        const arr = prev[collectionId]
+          ? [...prev[collectionId], newArticle]
+          : [newArticle];
+        return { ...prev, [collectionId]: arr };
+      });
+      
+      // Update count in collections
+      setCollections((prev) =>
+        prev.map((c) =>
+          c.id === collectionId
+            ? { ...c, articles_count: (c.articles_count || 0) + 1 }
+            : c
+        )
+      );
+    } catch (error) {
+      console.error("Error adding article to collection:", error);
+      alert("Erreur lors de l'ajout de l'article");
+    }
   };
 
-  const removeArticleFromCollection = (
-    collectionId: number,
+  const removeArticleFromCollection = async (
+    collectionId: string,
     articleId: number
   ) => {
-    setCollectionArticles((prev) => {
-      const arr = (prev[collectionId] ?? []).filter((a) => a.id !== articleId);
-      return { ...prev, [collectionId]: arr };
-    });
-    setCollections((prev) =>
-      prev.map((c) =>
-        c.id === collectionId
-          ? { ...c, itemsCount: Math.max(0, (c.itemsCount || 1) - 1) }
-          : c
-      )
-    );
+    try {
+      // This would require a DELETE endpoint for collection articles
+      // For now, we'll just update the UI
+      setCollectionArticles((prev) => {
+        const arr = (prev[collectionId] ?? []).filter((a) => a.id !== articleId);
+        return { ...prev, [collectionId]: arr };
+      });
+      setCollections((prev) =>
+        prev.map((c) =>
+          c.id === collectionId
+            ? { ...c, articles_count: Math.max(0, (c.articles_count || 1) - 1) }
+            : c
+        )
+      );
+    } catch (error) {
+      console.error("Error removing article from collection:", error);
+      alert("Erreur lors de la suppression de l'article");
+    }
   };
 
   // Remove entire collection
-  const deleteCollection = (id: number) => {
+  const deleteCollection = async (id: string) => {
     if (!confirm("Supprimer la collection ? Cette action est irreversible."))
       return;
-    setCollections((prev) => prev.filter((c) => c.id !== id));
-    setCollectionArticles((prev) => {
-      const copy = { ...prev };
-      delete copy[id];
-      return copy;
-    });
-    if (selectedCollection?.id === id) closeModal();
+    
+    try {
+      await collectionsApi.deleteCollection(id);
+      setCollections((prev) => prev.filter((c) => c.id !== id));
+      setCollectionArticles((prev) => {
+        const copy = { ...prev };
+        delete copy[id];
+        return copy;
+      });
+      if (selectedCollection?.id === id) closeModal();
+    } catch (error) {
+      console.error("Error deleting collection:", error);
+      alert("Erreur lors de la suppression de la collection");
+    }
   };
 
   // Small helper for modal keyboard/overlay closing
@@ -286,7 +225,7 @@ export default function CollectionPage(): JSX.Element {
             Collections
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Gérez vos regroupements d’articles et organisez vos flux selon vos
+            Gérez vos regroupements d'articles et organisez vos flux selon vos
             besoins.
           </p>
         </div>
@@ -295,118 +234,120 @@ export default function CollectionPage(): JSX.Element {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => {
-              // create a new empty collection quick
-              const id = Date.now();
-              const newCol: Collection = {
-                id,
-                name: "Nouvelle collection",
-                description: "",
-                tags: [],
-                favorite: false,
-                itemsCount: 0,
-              };
-              setCollections((prev) => [newCol, ...prev]);
-              // open immediately for edition
-              openCollectionModal(newCol);
-            }}
+            onClick={() => setIsCreateModalOpen(true)}
           >
             <Plus className="h-4 w-4" /> Nouvelle collection
           </Button>
         </div>
       </div>
 
+      {/* Loading state */}
+      {isLoading && (
+        <div className="text-center py-8">
+          <p className="text-gray-500">Chargement des collections...</p>
+        </div>
+      )}
+
       {/* Grid of collections */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {collections.length > 0 ? (
-          collections.map((collection) => (
-            <Card
-              key={collection.id}
-              className="shadow-md border rounded-2xl bg-white dark:bg-gray-800 hover:shadow-lg transition-shadow"
-            >
-              <CardContent className="p-4 space-y-3">
-                <div className="flex justify-between items-start">
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 line-clamp-2">
-                      {collection.name}
-                    </h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mt-1">
-                      {collection.description}
+      {!isLoading && (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {collections.length > 0 ? (
+            collections.map((collection) => (
+              <Card
+                key={collection.id}
+                className="shadow-md border rounded-2xl bg-white dark:bg-gray-800 hover:shadow-lg transition-shadow"
+              >
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex justify-between items-start">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 line-clamp-2">
+                        {collection.name}
+                      </h3>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mt-1">
+                        {collection.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-2">
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => toggleFavoriteCollection(collection.id!)}
+                      >
+                        <Star
+                          className={`w-5 h-5 ${
+                            collection.favorite
+                              ? "text-yellow-400 fill-current"
+                              : "text-gray-400 dark:text-gray-300"
+                          }`}
+                        />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => deleteCollection(collection.id!)}
+                        title="Supprimer"
+                      >
+                        <Trash className="w-4 h-4 text-red-500" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {collection.tags?.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
+                      >
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex justify-between items-center mt-2">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {collection.articles_count || 0} articles
                     </p>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        size="sm"
+                        variant="link"
+                        onClick={() => openCollectionModal(collection)}
+                        className="text-blue-600 dark:text-indigo-300"
+                      >
+                        Voir
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedCollection(collection);
+                          setModalView("explorer");
+                        }}
+                      >
+                        Explorer
+                      </Button>
+                    </div>
                   </div>
+                </CardContent>
+              </Card>
+            ))
+          ) : (
+            <p className="text-gray-500 dark:text-gray-400 col-span-full text-center">
+              Aucune collection disponible
+            </p>
+          )}
+        </div>
+      )}
 
-                  <div className="flex flex-col items-end gap-2">
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => toggleFavoriteCollection(collection.id)}
-                    >
-                      <Star
-                        className={`w-5 h-5 ${
-                          collection.favorite
-                            ? "text-yellow-400 fill-current"
-                            : "text-gray-400 dark:text-gray-300"
-                        }`}
-                      />
-                    </Button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => deleteCollection(collection.id)}
-                      title="Supprimer"
-                    >
-                      <Trash className="w-4 h-4 text-red-500" />
-                    </Button>
-                  </div>
-                </div>
+      {/* Modal de création de collection */}
+      <CollectionModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onCollectionCreated={handleCollectionCreated}
+      />
 
-                <div className="flex flex-wrap gap-2">
-                  {collection.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex justify-between items-center mt-2">
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {collection.itemsCount} articles
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      size="sm"
-                      variant="link"
-                      onClick={() => openCollectionModal(collection)}
-                      className="text-blue-600 dark:text-indigo-300"
-                    >
-                      Voir
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        setSelectedCollection(collection);
-                        setModalView("explorer");
-                      }}
-                    >
-                      Explorer
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))
-        ) : (
-          <p className="text-gray-500 dark:text-gray-400 col-span-full text-center">
-            Aucune collection disponible
-          </p>
-        )}
-      </div>
-
-      {/* Modal */}
+      {/* Modal de détail de collection */}
       {selectedCollection && (
         <div
           className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4"
@@ -441,7 +382,7 @@ export default function CollectionPage(): JSX.Element {
                 <Button
                   size="icon"
                   variant="ghost"
-                  onClick={() => toggleFavoriteCollection(selectedCollection.id)}
+                  onClick={() => toggleFavoriteCollection(selectedCollection.id!)}
                 >
                   <Star
                     className={`w-5 h-5 ${
@@ -463,7 +404,7 @@ export default function CollectionPage(): JSX.Element {
                 <>
                   <div className="space-y-3">
                     <div className="flex flex-wrap gap-2">
-                      {selectedCollection.tags.map((t) => (
+                      {selectedCollection.tags?.map((t) => (
                         <span
                           key={t}
                           className="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
@@ -475,7 +416,7 @@ export default function CollectionPage(): JSX.Element {
 
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       Cette collection contient{" "}
-                      <strong>{selectedCollection.itemsCount}</strong> articles.
+                      <strong>{selectedCollection.articles_count || 0}</strong> articles.
                     </p>
 
                     <div className="flex gap-2">
@@ -513,7 +454,7 @@ export default function CollectionPage(): JSX.Element {
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-md font-medium text-gray-900 dark:text-gray-100">
                       Articles (
-                      {(collectionArticles[selectedCollection.id] ?? []).length})
+                      {(collectionArticles[selectedCollection.id!] ?? []).length})
                     </h4>
                     <div className="flex items-center gap-2">
                       <label className="flex items-center gap-2 cursor-pointer">
@@ -531,7 +472,7 @@ export default function CollectionPage(): JSX.Element {
                                 ) as Article[];
                                 // merge without duplicates by id
                                 setCollectionArticles((prev) => {
-                                  const current = prev[selectedCollection.id] ?? [];
+                                  const current = prev[selectedCollection.id!] ?? [];
                                   const ids = new Set(current.map((a) => a.id));
                                   const merged = [
                                     ...current,
@@ -539,7 +480,7 @@ export default function CollectionPage(): JSX.Element {
                                   ];
                                   return {
                                     ...prev,
-                                    [selectedCollection.id]: merged,
+                                    [selectedCollection.id!]: merged,
                                   };
                                 });
                                 // update count
@@ -548,14 +489,14 @@ export default function CollectionPage(): JSX.Element {
                                     c.id === selectedCollection.id
                                       ? {
                                           ...c,
-                                          itemsCount:
+                                          articles_count:
                                             (prev.find(
                                               (x) => x.id === selectedCollection.id
-                                            )?.itemsCount ?? 0) +
+                                            )?.articles_count ?? 0) +
                                             imported.filter(
                                               (a) =>
                                                 !(
-                                                  prev[selectedCollection.id] ?? []
+                                                  prev[selectedCollection.id!] ?? []
                                                 ).some((x) => x.id === a.id)
                                             ).length,
                                         }
@@ -589,7 +530,7 @@ export default function CollectionPage(): JSX.Element {
                         size="sm"
                         onClick={() => {
                           // export current collection articles
-                          const arr = collectionArticles[selectedCollection.id] ?? [];
+                          const arr = collectionArticles[selectedCollection.id!] ?? [];
                           const blob = new Blob([JSON.stringify(arr, null, 2)], {
                             type: "application/json",
                           });
@@ -615,7 +556,7 @@ export default function CollectionPage(): JSX.Element {
                           const title = prompt("Titre de l'article");
                           if (!title) return;
                           const source = prompt("Source (ex: Blog)") ?? "Manuel";
-                          addArticleToCollection(selectedCollection.id, {
+                          addArticleToCollection(selectedCollection.id!, {
                             title,
                             source,
                             tags: [],
@@ -628,7 +569,7 @@ export default function CollectionPage(): JSX.Element {
                   </div>
 
                   <div className="grid md:grid-cols-1 gap-3">
-                    {(collectionArticles[selectedCollection.id] ?? []).map(
+                    {(collectionArticles[selectedCollection.id!] ?? []).map(
                       (article) => (
                         <div
                           key={article.id}
@@ -665,7 +606,7 @@ export default function CollectionPage(): JSX.Element {
                                 variant="ghost"
                                 onClick={() =>
                                   toggleFavoriteArticle(
-                                    selectedCollection.id,
+                                    selectedCollection.id!,
                                     article.id
                                   )
                                 }
@@ -683,7 +624,7 @@ export default function CollectionPage(): JSX.Element {
                                 variant="ghost"
                                 onClick={() =>
                                   toggleReadArticle(
-                                    selectedCollection.id,
+                                    selectedCollection.id!,
                                     article.id
                                   )
                                 }
@@ -710,7 +651,7 @@ export default function CollectionPage(): JSX.Element {
                                     )
                                   )
                                     removeArticleFromCollection(
-                                      selectedCollection.id,
+                                      selectedCollection.id!,
                                       article.id
                                     );
                                 }}
@@ -731,7 +672,7 @@ export default function CollectionPage(): JSX.Element {
                         </div>
                       )
                     )}
-                    {(collectionArticles[selectedCollection.id] ?? []).length ===
+                    {(collectionArticles[selectedCollection.id!] ?? []).length ===
                       0 && (
                       <p className="text-center text-sm text-gray-500 dark:text-gray-400">
                         Aucun article dans cette collection
@@ -770,12 +711,12 @@ export default function CollectionPage(): JSX.Element {
                       ) {
                         setCollectionArticles((prev) => ({
                           ...prev,
-                          [selectedCollection.id]: [],
+                          [selectedCollection.id!]: [],
                         }));
                         setCollections((prev) =>
                           prev.map((c) =>
                             c.id === selectedCollection.id
-                              ? { ...c, itemsCount: 0 }
+                              ? { ...c, articles_count: 0 }
                               : c
                           )
                         );
