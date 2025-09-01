@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
-import api, { messaging } from '../api'; // Import api and messaging
 import { 
   Search, 
   Send,
@@ -7,8 +6,16 @@ import {
   Mic,
   MessageCircle,
   Moon,
-  Sun
+  Sun,
+  Plus,
+  MoreVertical
 } from 'lucide-react';
+import { useWebSocket } from '../hooks/useWebSocket';
+import api from '../api';
+import { conversations, messages, Conversation, Message } from '../api/messaging';
+import { NotificationCenter } from '../components/NotificationCenter';
+import { NewConversationModal } from '../components/NewConversationModal';
+
 
 type Chat = {
   id: string;
@@ -18,6 +25,7 @@ type Chat = {
   isActive: boolean;
   initials: string;
   conversationId: string;
+  unreadCount: number;
 };
 
 type MessageType = {
@@ -27,7 +35,7 @@ type MessageType = {
   time: string;
   isOwn: boolean;
   conversationId: string;
-  read?: boolean; // Add read status
+  read?: boolean;
 };
 
 const Chat = () => {
@@ -35,163 +43,286 @@ const Chat = () => {
   const [message, setMessage] = useState('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const ws = useRef<WebSocket | null>(null);
-  const [allMessages, setAllMessages] = useState<MessageType[]>([]); // To store messages for all conversations
+  const [allMessages, setAllMessages] = useState<MessageType[]>([]);
+  const [conversationsList, setConversationsList] = useState<Chat[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isNewConversationModalOpen, setIsNewConversationModalOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const mockUserId = "u1"; // Placeholder for the current user's ID
-  const [typingUsers, setTypingUsers] = useState<{[key: string]: string}>({}); // {userId: username}
+  const [typingUsers, setTypingUsers] = useState<{[key: string]: string}>({});
   const [isLastMessageReadByAll, setIsLastMessageReadByAll] = useState(false);
 
-  const chats: Chat[] = useMemo(() => [
-    {
-      id: "1",
-      name: 'Waldemar Mannering',
-      lastMessage: 'Refer friends. Get rewards.',
-      time: '5 Minutes',
-      isActive: true,
-      initials: 'WM',
-      conversationId: 'conv-1'
-    },
-    {
-      id: "2",
-      name: 'Felecia Rower',
-      lastMessage: 'I will purchase it for sure. 👍',
-      time: '30 Minutes',
-      isActive: false,
-      initials: 'FR',
-      conversationId: 'conv-2'
-    },
-    {
-      id: "3",
-      name: 'Calvin Moore',
-      lastMessage: 'If it takes long you can mail inbox user',
-      time: '1 Day',
-      isActive: true,
-      initials: 'CM',
-      conversationId: 'conv-3'
+  // WebSocket pour la conversation sélectionnée
+  const conversationId = selectedChat !== null ? conversationsList[selectedChat]?.conversationId : null;
+  const wsUrl = conversationId ? `ws://localhost:8000/ws/chat/${conversationId}/` : '';
+
+  const { sendMessage: sendWsMessage, sendTyping, sendReadReceipt } = useWebSocket({
+    url: wsUrl,
+    onMessage: handleWebSocketMessage,
+    onOpen: () => console.log('WebSocket connected to conversation'),
+    onClose: () => console.log('WebSocket disconnected from conversation'),
+    onError: (error) => console.error('WebSocket error:', error)
+  });
+
+  // Charger les conversations
+  const loadConversations = useCallback(async () => {
+    if (!api) return;
+    
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const data = await conversations.getMyConversations(api)();
+      
+      const chats: Chat[] = data.map((conv: Conversation) => ({
+        id: conv.id,
+        name: conv.name || `Conversation avec ${conv.participants.map(p => p.username).join(', ')}`,
+        lastMessage: 'Aucun message', // TODO: Récupérer le dernier message via une API séparée
+        time: formatTime(conv.last_message_at || conv.updated_at),
+        isActive: true, // TODO: Implémenter la logique de statut en ligne
+        initials: getInitials(conv.name || conv.participants.map(p => p.username).join(', ')),
+        conversationId: conv.id,
+        unreadCount: 0 // TODO: Implémenter le compteur de messages non lus
+      }));
+      
+      setConversationsList(chats);
+    } catch (err: any) {
+      setError(err.message || 'Erreur lors du chargement des conversations');
+      console.error('Error loading conversations:', err);
+    } finally {
+      setLoading(false);
     }
-  ], []);
+  }, [api]);
 
-  // Filter messages based on selected chat
-  const currentChatMessages = useMemo(() => {
-    if (selectedChat === null) return [];
-    const conversationId = chats[selectedChat].conversationId;
-    return allMessages.filter(msg => msg.conversationId === conversationId);
-  }, [selectedChat, allMessages, chats]);
-
-  useEffect(() => {
-    if (selectedChat === null) return; // Add an early exit if no chat is selected
-
-    const conversationId = chats[selectedChat].conversationId;
-    // Fetch historical messages for the selected conversation
-    const fetchMessages = async () => {
-      try {
-        const response = await messaging.getConversationMessages(api)(conversationId);
-        const fetchedMessages: MessageType[] = response.map((msg: any) => ({
+  // Charger les messages d'une conversation (avec option de forcer le rechargement)
+  const loadMessages = useCallback(async (convId: string, forceReload = false) => {
+    if (!api) return;
+    
+    // Vérifier si les messages sont déjà chargés pour cette conversation (sauf si forceReload)
+    if (!forceReload) {
+      const existingMessages = allMessages.filter(msg => msg.conversationId === convId);
+      if (existingMessages.length > 0) {
+        console.log('Messages already loaded for conversation:', convId);
+        return;
+      }
+    }
+    
+    try {
+      console.log('Loading messages for conversation:', convId, forceReload ? '(forced reload)' : '');
+      const data = await messages.getConversationMessages(api)(convId);
+      console.log('Messages received:', data);
+      
+      const messageTypes: MessageType[] = data.map((msg: Message) => {
+        const currentUserId = getCurrentUserId();
+        const isOwn = currentUserId && msg.sender.id === currentUserId;
+        
+        return {
           id: msg.id,
           sender: msg.sender.username,
           message: msg.content,
-          time: new Date(msg.created_at).toLocaleTimeString(),
-          isOwn: msg.sender.id === mockUserId,
-          conversationId: msg.conversation,
-          read: msg.is_read, // Assuming the API returns an is_read field
+          time: formatTime(msg.created_at),
+          isOwn: isOwn,
+          conversationId: convId, // Utiliser convId au lieu de msg.conversation
+          read: msg.is_read
+        };
+      });
+      
+      console.log('Processed messages:', messageTypes);
+      
+      setAllMessages(prev => {
+        const otherMessages = prev.filter(msg => msg.conversationId !== convId);
+        return [...otherMessages, ...messageTypes];
+      });
+    } catch (err: any) {
+      console.error('Error loading messages:', err);
+    }
+  }, [api, allMessages]);
+
+  // Gérer les messages WebSocket
+  function handleWebSocketMessage(data: any) {
+    console.log("Received message:", data);
+    
+    if (data.type === 'chat_message') {
+      setAllMessages(prev => [...prev, {
+        id: data.message.id,
+        sender: data.message.sender,
+        message: data.message.content,
+        time: formatTime(data.message.timestamp),
+        isOwn: data.message.sender_id === getCurrentUserId(),
+        conversationId: data.message.conversation_id,
+        read: data.message.read,
+      }]);
+    } else if (data.type === 'user_typing') {
+      if (data.is_typing) {
+        setTypingUsers(prev => ({
+          ...prev,
+          [data.user_id]: data.username
         }));
-        setAllMessages(prev => {
-          const otherMessages = prev.filter(msg => msg.conversationId !== conversationId);
-          return [...otherMessages, ...fetchedMessages];
+      } else {
+        setTypingUsers(prev => {
+          const newTypingUsers = { ...prev };
+          delete newTypingUsers[data.user_id];
+          return newTypingUsers;
         });
-      } catch (error) {
-        console.error("Failed to fetch historical messages:", error);
       }
-    };
+    } else if (data.type === 'read_receipt') {
+      setAllMessages(prev =>
+        prev.map(msg =>
+          msg.id === data.message_id ? { ...msg, read: true } : msg
+        )
+      );
+    }
+  }
 
-    fetchMessages();
+  // Envoyer un message
+  const sendMessage = async () => {
+    if (!message.trim() || !conversationId || !api) return;
 
-    ws.current = new WebSocket(
-      `ws://localhost:8000/ws/chat/${conversationId}/`
-    );
+    try {
+      // Envoyer via l'API REST
+      const messageData = {
+        content: message.trim(),
+        conversation: conversationId
+      };
+      
+      await messages.sendMessage(api)(messageData);
+      
+      // Envoyer via WebSocket pour la synchronisation en temps réel
+      sendWsMessage({
+        type: "chat_message",
+        message: message.trim(),
+        conversation_id: conversationId,
+      });
+      
+      setMessage('');
+    } catch (err: any) {
+      console.error('Error sending message:', err);
+      setError('Erreur lors de l\'envoi du message');
+    }
+  };
 
-    ws.current.onopen = () => {
-      console.log("WebSocket Connected");
-    };
-
-    ws.current.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      console.log("Received message:", data);
-      if (data.type === 'chat_message') {
-        setAllMessages(prev => [...prev, {
-          id: data.message.id,
-          sender: data.message.sender,
-          message: data.message.content,
-          time: new Date(data.message.timestamp).toLocaleTimeString(),
-          isOwn: data.message.sender_id === mockUserId, // Use mockUserId
-          conversationId: data.message.conversation_id,
-          read: data.message.read, // Add read status
-        }]);
-      } else if (data.type === 'user_typing') {
-        if (data.is_typing) {
-          setTypingUsers(prev => ({
-            ...prev,
-            [data.user_id]: data.username
-          }));
-        } else {
-          setTypingUsers(prev => {
-            const newTypingUsers = { ...prev };
-            delete newTypingUsers[data.user_id];
-            return newTypingUsers;
-          });
-        }
-      } else if (data.type === 'read_receipt') {
-        setAllMessages(prev =>
-          prev.map(msg =>
-            msg.id === data.message_id ? { ...msg, read: true } : msg
-          )
-        );
+  // Gérer la sélection d'une conversation
+  const handleConversationSelect = useCallback(async (index: number) => {
+    console.log('Selecting conversation at index:', index);
+    setSelectedChat(index);
+    setIsMobileMenuOpen(false);
+    
+    const conversation = conversationsList[index];
+    console.log('Selected conversation:', conversation);
+    
+    if (conversation) {
+      console.log('Loading messages for conversation ID:', conversation.conversationId);
+      // Forcer le rechargement pour s'assurer d'avoir les messages les plus récents
+      await loadMessages(conversation.conversationId, true);
+      
+      // Marquer la conversation comme lue
+      try {
+        await conversations.markAsRead(api!)(conversation.conversationId);
+        console.log('Conversation marked as read');
+      } catch (err) {
+        console.error('Error marking conversation as read:', err);
       }
-    };
+    } else {
+      console.error('No conversation found at index:', index);
+    }
+  }, [conversationsList, loadMessages, api]);
 
-    ws.current.onclose = () => {
-      console.log("WebSocket Disconnected");
-    };
+  // Gérer la création d'une nouvelle conversation
+  const handleNewConversation = useCallback((conversationId: string) => {
+    // Recharger les conversations
+    loadConversations();
+    
+    // Sélectionner la nouvelle conversation
+    const newIndex = conversationsList.findIndex(c => c.conversationId === conversationId);
+    if (newIndex !== -1) {
+      setSelectedChat(newIndex);
+    }
+  }, [loadConversations, conversationsList]);
 
-    ws.current.onerror = (error) => {
-      console.error("WebSocket Error:", error);
-    };
+  // Effet pour charger les conversations au montage
+  useEffect(() => {
+    loadConversations();
+  }, [loadConversations]);
 
-    return () => {
-      ws.current?.close();
-    };
-  }, [selectedChat, chats, mockUserId]);
+  // Effet pour charger les messages quand une conversation est sélectionnée
+  useEffect(() => {
+    // Ne pas charger automatiquement les messages ici
+    // Ils seront chargés manuellement dans handleConversationSelect
+  }, [conversationId, loadMessages]);
 
+  // Filtrer les messages pour la conversation actuelle
+  const currentChatMessages = useMemo(() => {
+    if (selectedChat === null) return [];
+    const conversationId = conversationsList[selectedChat]?.conversationId;
+    return allMessages.filter(msg => msg.conversationId === conversationId);
+  }, [selectedChat, allMessages, conversationsList]);
+
+  // Effet pour faire défiler vers le bas des messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    // Check if the last message is read by all (simplified for now)
+    
     if (currentChatMessages.length > 0) {
       const lastMessage = currentChatMessages[currentChatMessages.length - 1];
       setIsLastMessageReadByAll(lastMessage.isOwn && lastMessage.read === true);
     }
   }, [currentChatMessages]);
 
-  const sendMessage = () => {
-    if (message.trim() && ws.current?.readyState === WebSocket.OPEN && selectedChat !== null) {
-      ws.current.send(JSON.stringify({
-        type: "chat_message",
-        message: message,
-        conversation_id: chats[selectedChat].conversationId,
-      }));
-      setMessage('');
-    }
-  };
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && selectedChat !== null) {
+  // Gérer la frappe
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
       sendMessage();
     }
   };
 
+  // Gérer l'indicateur de frappe
+  const handleTyping = useCallback((isTyping: boolean) => {
+    if (conversationId) {
+      sendTyping(isTyping);
+    }
+  }, [conversationId, sendTyping]);
+
   const toggleDarkMode = useCallback(() => {
     setIsDarkMode(prevMode => !prevMode);
   }, []);
+
+  // Fonctions utilitaires
+  const formatTime = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
+    
+    if (diffInMinutes < 1) return 'À l\'instant';
+    if (diffInMinutes < 60) return `Il y a ${diffInMinutes} min`;
+    if (diffInMinutes < 1440) return `Il y a ${Math.floor(diffInMinutes / 60)}h`;
+    return `Il y a ${Math.floor(diffInMinutes / 1440)}j`;
+  };
+
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
+  const getCurrentUserId = () => {
+    // Récupérer l'ID de l'utilisateur connecté depuis le token JWT
+    const token = localStorage.getItem('authToken');
+    if (token) {
+      try {
+        // Décoder le token JWT (partie payload)
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        console.log('Current user ID from token:', payload.user_id);
+        return payload.user_id;
+      } catch (error) {
+        console.error('Error decoding JWT token:', error);
+      }
+    }
+    console.warn('No auth token found or invalid token');
+    return null;
+  };
 
   // Composant pour l'état initial (aucune discussion sélectionnée)
   const EmptyState = () => (
@@ -235,25 +366,45 @@ const Chat = () => {
         isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'
       } border-r flex flex-col`}>
         
-        {/* Header avec bouton mode sombre */}
+        {/* Header avec bouton mode sombre et notifications */}
         <div className={`p-4 border-b flex justify-between items-center ${
           isDarkMode ? 'border-gray-700' : 'border-gray-200'
         }`}>
           <h2 className={`text-lg font-semibold ${
             isDarkMode ? 'text-gray-100' : 'text-gray-800'
           }`}>Messages</h2>
+          <div className="flex items-center space-x-2">
+            <NotificationCenter />
+            <button
+              onClick={toggleDarkMode}
+              className={`p-2 rounded-xl transition-colors ${
+                isDarkMode 
+                  ? 'hover:bg-gray-700 text-gray-300' 
+                  : 'hover:bg-gray-100 text-gray-600'
+              }`}
+              title={isDarkMode ? 'Mode clair' : 'Mode sombre'}
+            >
+              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Bouton nouvelle conversation */}
+        <div className={`p-4 border-b ${
+          isDarkMode ? 'border-gray-700' : 'border-gray-200'
+        }`}>
           <button
-            onClick={toggleDarkMode}
-            className={`p-2 rounded-xl transition-colors ${
-              isDarkMode 
-                ? 'hover:bg-gray-700 text-gray-300' 
-                : 'hover:bg-gray-100 text-gray-600'
-            }`}
-            title={isDarkMode ? 'Mode clair' : 'Mode sombre'}
+            onClick={() => setIsNewConversationModalOpen(true)}
+            className="w-full px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
           >
-            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+            <Plus size={16} />
+            <span>Nouvelle conversation</span>
           </button>
         </div>
+
+
+
+
 
         {/* Search */}
         <div className={`p-4 border-b ${
@@ -265,7 +416,7 @@ const Chat = () => {
             }`} size={16} />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder="Rechercher..."
               className={`w-full pl-10 pr-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm ${
                 isDarkMode 
                   ? 'bg-gray-700 border-gray-600 text-gray-100 placeholder-gray-400' 
@@ -278,63 +429,86 @@ const Chat = () => {
         {/* Chats Section */}
         <div className="flex-1 overflow-y-auto">
           <div className="p-4">
-            <h3 className="text-sm font-semibold text-blue-600 mb-3">Chats</h3>
-            <div className="space-y-1">
-              {chats.map((chat, index) => (
-                <div
-                  key={chat.id}
-                  onClick={() => {
-                    setSelectedChat(index);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl cursor-pointer transition-all duration-200 ${
-                    selectedChat === index
-                      ? 'bg-blue-600 text-white'
-                      : isDarkMode
-                        ? 'hover:bg-gray-700 text-gray-200'
-                        : 'hover:bg-gray-50 text-gray-700'
-                  }`}
+            <h3 className="text-sm font-semibold text-blue-600 mb-3">Conversations</h3>
+            
+            {loading ? (
+              <div className="text-center py-4 text-gray-500">
+                Chargement...
+              </div>
+            ) : error ? (
+              <div className="text-center py-4 text-red-500">
+                <p className="mb-2">{error}</p>
+                <button
+                  onClick={loadConversations}
+                  className="text-sm text-blue-600 hover:text-blue-800"
                 >
-                  <div className="flex items-center space-x-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
+                  Réessayer
+                </button>
+              </div>
+            ) : conversationsList.length === 0 ? (
+              <div className="text-center py-4 text-gray-500">
+                Aucune conversation
+              </div>
+            ) : (
+              <div className="space-y-1">
+                {conversationsList.map((chat, index) => (
+                  <div
+                    key={chat.id}
+                    onClick={() => handleConversationSelect(index)}
+                    className={`p-3 rounded-xl cursor-pointer transition-all duration-200 ${
                       selectedChat === index
-                        ? 'bg-white text-blue-600'
-                        : 'bg-blue-100 text-blue-600'
-                    }`}>
-                      {chat.initials}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex justify-between items-start">
-                        <p className="font-medium text-sm truncate">{chat.name}</p>
-                        <span className={`text-xs ${
+                        ? 'bg-blue-600 text-white'
+                        : isDarkMode
+                          ? 'hover:bg-gray-700 text-gray-200'
+                          : 'hover:bg-gray-50 text-gray-700'
+                    }`}
+                  >
+                    <div className="flex items-center space-x-3">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium ${
+                        selectedChat === index
+                          ? 'bg-white text-blue-600'
+                          : 'bg-blue-100 text-blue-600'
+                      }`}>
+                        {chat.initials}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex justify-between items-start">
+                          <p className="font-medium text-sm truncate">{chat.name}</p>
+                          <span className={`text-xs ${
+                            selectedChat === index 
+                              ? 'text-blue-200' 
+                              : isDarkMode 
+                                ? 'text-gray-400' 
+                                : 'text-gray-500'
+                          }`}>{chat.time}</span>
+                        </div>
+                        <p className={`text-xs mt-1 truncate ${
                           selectedChat === index 
                             ? 'text-blue-200' 
                             : isDarkMode 
                               ? 'text-gray-400' 
                               : 'text-gray-500'
-                        }`}>{chat.time}</span>
+                        }`}>
+                          {chat.lastMessage}
+                        </p>
+                        {chat.unreadCount > 0 && (
+                          <div className="flex items-center justify-between mt-1">
+                            <div className={`w-2 h-2 rounded-full ${
+                              selectedChat === index ? 'bg-green-300' : 'bg-green-500'
+                            }`}></div>
+                            <span className={`text-xs ${
+                              selectedChat === index ? 'text-blue-200' : 'text-gray-500'
+                            }`}>
+                              {chat.unreadCount} nouveau(x)
+                            </span>
+                          </div>
+                        )}
                       </div>
-                      <p className={`text-xs mt-1 truncate ${
-                        selectedChat === index 
-                          ? 'text-blue-200' 
-                          : isDarkMode 
-                            ? 'text-gray-400' 
-                            : 'text-gray-500'
-                      }`}>
-                        {chat.lastMessage}
-                      </p>
-                      {chat.isActive && (
-                        <div className="flex items-center mt-1">
-                          <div className={`w-2 h-2 rounded-full ${
-                            selectedChat === index ? 'bg-green-300' : 'bg-green-500'
-                          }`}></div>
-                        </div>
-                      )}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -371,19 +545,21 @@ const Chat = () => {
                   </div>
                 </button>
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-sm font-medium text-blue-600">
-                  {chats[selectedChat]?.initials}
+                  {conversationsList[selectedChat]?.initials}
                 </div>
-                <div className="ml-3">
+                <div className="ml-3 flex-1">
                   <h2 className={`font-semibold ${
                     isDarkMode ? 'text-gray-100' : 'text-gray-800'
-                  }`}>{chats[selectedChat]?.name}</h2>
+                  }`}>{conversationsList[selectedChat]?.name}</h2>
                   {Object.keys(typingUsers).length > 0 && (
                     <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                      {Object.values(typingUsers).join(', ')} is typing...
+                      {Object.values(typingUsers).join(', ')} est en train d'écrire...
                     </p>
                   )}
-               
                 </div>
+                <button className="p-2 hover:bg-gray-100 rounded-xl">
+                  <MoreVertical size={16} />
+                </button>
               </div>
             </div>
 
@@ -397,13 +573,13 @@ const Chat = () => {
                   className={`flex ${msg.isOwn ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className="flex items-end space-x-2 max-w-xs lg:max-w-md">
-                    {!msg.isOwn && chats[selectedChat] && (
+                    {!msg.isOwn && conversationsList[selectedChat] && (
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium flex-shrink-0 ${
                         isDarkMode 
                           ? 'bg-gray-700 text-gray-300' 
                           : 'bg-gray-200 text-gray-600'
                       }`}>
-                        {chats[selectedChat].initials}
+                        {conversationsList[selectedChat].initials}
                       </div>
                     )}
                     <div className="flex flex-col">
@@ -441,9 +617,9 @@ const Chat = () => {
                         )}
                       </div>
                     </div>
-                    {msg.isOwn && chats[selectedChat] && (
+                    {msg.isOwn && conversationsList[selectedChat] && (
                       <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-xs font-medium text-blue-600 flex-shrink-0">
-                        {chats[selectedChat].initials}
+                        {conversationsList[selectedChat].initials}
                       </div>
                     )}
                   </div>
@@ -465,7 +641,9 @@ const Chat = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
-                    placeholder="Type your message here..."
+                    onFocus={() => handleTyping(true)}
+                    onBlur={() => handleTyping(false)}
+                    placeholder="Tapez votre message ici..."
                     className={`w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm ${
                       isDarkMode
                         ? 'bg-gray-700 border-gray-600 text-gray-100 placeholder-gray-400'
@@ -476,9 +654,10 @@ const Chat = () => {
               
                 <button
                   onClick={sendMessage}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors flex items-center space-x-2"
+                  disabled={!message.trim()}
+                  className="px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
                 >
-                  <span className="text-sm font-medium">Send</span>
+                  <span className="text-sm font-medium">Envoyer</span>
                   <Send size={16} />
                 </button>
               </div>
@@ -486,6 +665,13 @@ const Chat = () => {
           </>
         )}
       </div>
+
+      {/* Modal nouvelle conversation */}
+      <NewConversationModal
+        isOpen={isNewConversationModalOpen}
+        onClose={() => setIsNewConversationModalOpen(false)}
+        onConversationCreated={handleNewConversation}
+      />
     </div>
   );
 };

@@ -1,76 +1,63 @@
 #!/usr/bin/env python3
 """
-Script de test simple pour les WebSockets de messagerie
+Script de test simple pour vérifier la connexion WebSocket
 """
 
 import asyncio
 import websockets
 import json
-import uuid
-
-# Configuration
-WEBSOCKET_URL = "ws://localhost:8000/ws/chat/test-conversation/"
-TEST_MESSAGE = "Hello WebSocket! 🚀"
+import sys
 
 async def test_websocket():
     """Test simple de connexion WebSocket"""
-    print(f"🧪 Test de connexion WebSocket à: {WEBSOCKET_URL}")
+    
+    # Token d'authentification (à remplacer par un token valide)
+    token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NzAyNjAxLCJpYXQiOjE3NTY2OTkwMDIsImp0aSI6ImZlYjI5MTc1ZGIwNDQ3YTdiOThiYmQyZDU5MTVkNGEwIiwidXNlcl9pZCI6IjMzYzA1MWZlLWU5YjctNDY1MC1iODIxLTA0NTJhZGE2ZTViOCJ9.fIT1DFK_Mb8z9joqOeXgug6QoG6DFaJmXhfXXgS4TDI"
+    
+    # URL WebSocket
+    conversation_id = "fcb403e1-2745-4b36-8172-15f640114f5f"
+    ws_url = f"ws://localhost:8000/ws/chat/{conversation_id}/?token={token}"
+    
+    print(f"🔌 Tentative de connexion à: {ws_url}")
     
     try:
-        # Connexion WebSocket
-        async with websockets.connect(WEBSOCKET_URL) as websocket:
-            print("✅ WebSocket connecté avec succès!")
+        async with websockets.connect(ws_url) as websocket:
+            print("✅ Connexion WebSocket établie avec succès!")
             
             # Envoyer un message de test
-            test_data = {
+            test_message = {
                 "type": "chat_message",
-                "message": TEST_MESSAGE
+                "message": "Test message from script",
+                "conversation_id": conversation_id
             }
             
-            print(f"📤 Envoi du message: {json.dumps(test_data, indent=2)}")
-            await websocket.send(json.dumps(test_data))
+            await websocket.send(json.dumps(test_message))
+            print("📤 Message envoyé avec succès")
             
             # Attendre une réponse
-            print("⏳ Attente d'une réponse...")
             try:
                 response = await asyncio.wait_for(websocket.recv(), timeout=5.0)
-                print(f"📨 Réponse reçue: {response}")
-                
-                # Parser la réponse JSON
-                try:
-                    response_data = json.loads(response)
-                    print(f"✅ Réponse JSON valide: {json.dumps(response_data, indent=2)}")
-                except json.JSONDecodeError:
-                    print("⚠️ Réponse reçue mais pas au format JSON")
-                    
+                print(f"📥 Réponse reçue: {response}")
             except asyncio.TimeoutError:
                 print("⏰ Aucune réponse reçue dans les 5 secondes")
             
-            # Test de l'indicateur de frappe
-            typing_data = {
-                "type": "typing",
-                "is_typing": True
-            }
+            print("🔌 Fermeture de la connexion...")
             
-            print(f"⌨️ Envoi de l'indicateur de frappe: {json.dumps(typing_data, indent=2)}")
-            await websocket.send(json.dumps(typing_data))
-            
-            # Attendre et arrêter l'indicateur
-            await asyncio.sleep(2)
-            
-            typing_data["is_typing"] = False
-            await websocket.send(json.dumps(typing_data))
-            print("⌨️ Indicateur de frappe arrêté")
-            
-    except websockets.exceptions.InvalidURI:
-        print("❌ URL WebSocket invalide")
-    except websockets.exceptions.ConnectionClosed:
-        print("❌ Connexion WebSocket fermée")
+    except websockets.exceptions.InvalidURI as e:
+        print(f"❌ Erreur d'URI invalide: {e}")
+    except websockets.exceptions.InvalidHandshake as e:
+        print(f"❌ Erreur de handshake: {e}")
+    except websockets.exceptions.ConnectionClosed as e:
+        print(f"❌ Connexion fermée: {e}")
     except Exception as e:
-        print(f"❌ Erreur: {e}")
-    
-    print("🏁 Test terminé")
+        print(f"❌ Erreur inattendue: {e}")
+        print(f"Type d'erreur: {type(e).__name__}")
 
 if __name__ == "__main__":
-    print("🚀 Démarrage du test WebSocket...")
-    asyncio.run(test_websocket()) 
+    print("🧪 Test de connexion WebSocket")
+    print("=" * 50)
+    
+    asyncio.run(test_websocket())
+    
+    print("=" * 50)
+    print("✅ Test terminé") 

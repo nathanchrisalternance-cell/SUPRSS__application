@@ -133,6 +133,7 @@ urlpatterns = [
     path('api/v1/', include('apps.categories.urls')),
     path('api/v1/', include('apps.interactions.urls')),
     path('api/v1/', include('apps.messaging.urls')),
+    path('api/v1/', include('apps.notifications.urls')),
     
     # Documentation Swagger/OpenAPI
     re_path(r'^swagger(?P<format>\.json|\.yaml)$', 
