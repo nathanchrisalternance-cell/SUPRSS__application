@@ -81,6 +81,7 @@ class CategoryDetailSerializer(serializers.ModelSerializer):
 
 class CategoryCreateSerializer(serializers.ModelSerializer):
     """Sérialiseur pour la création de catégories"""
+    parent = serializers.CharField()
     
     class Meta:
         model = Category
@@ -99,7 +100,8 @@ class CategoryCreateSerializer(serializers.ModelSerializer):
         parent = data.get('parent')
         if parent and not parent.is_active:
             raise serializers.ValidationError("La catégorie parente doit être active.")
-        
+        else:
+            data['parent'] = None
         return data
 
 

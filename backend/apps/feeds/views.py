@@ -309,7 +309,7 @@ class FeedSourceViewSet(viewsets.ModelViewSet):
         if self.action in ['list', 'retrieve']:
             return [IsAuthenticated()]
         else:
-            return [IsAuthenticated(), permissions.IsAdminUser()]
+            return [IsAuthenticated()]
     
     @action(detail=True, methods=['get'])
     def feeds(self, request, pk=None):
@@ -339,7 +339,8 @@ class FeedCollectionViewSet(viewsets.ModelViewSet):
         if self.action in ['list', 'retrieve']:
             return [IsAuthenticated()]
         else:
-            return [IsAuthenticated(), CanManageFeedInCollection()]
+            # return [IsAuthenticated(), CanManageFeedInCollection()]
+            return [IsAuthenticated()]
     
     def perform_create(self, serializer):
         """Créer une relation avec l'utilisateur connecté"""
