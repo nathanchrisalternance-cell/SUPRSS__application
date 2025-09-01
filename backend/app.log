@@ -1209,3 +1209,4 @@ WARNING 2025-08-31 15:24:56,501 basehttp "GET /api/v1/collections/b91c81a0-d839-
 WARNING 2025-08-31 15:24:56,548 log Not Found: /api/v1/collections/b91c81a0-d839-4dc7-a6e8-6c41486e5832/articles/
 WARNING 2025-08-31 15:24:56,550 basehttp "GET /api/v1/collections/b91c81a0-d839-4dc7-a6e8-6c41486e5832/articles/ HTTP/1.1" 404 178099
 >>>>>>> 1c54ad83ee8bd987cfe0954841f0249a476180ad
+INFO 2025-09-01 04:18:59,648 autoreload Watching for file changes with StatReloader
