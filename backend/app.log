@@ -34066,3 +34066,98 @@ INFO 2025-09-01 04:15:43,871 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f
 INFO 2025-09-01 04:15:43,879 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60940]
 INFO 2025-09-01 04:15:43,893 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60944]
 INFO 2025-09-01 04:15:43,904 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60944]
+INFO 2025-09-01 04:15:44,871 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60944]
+INFO 2025-09-01 04:15:44,873 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60951]
+INFO 2025-09-01 04:15:44,885 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60951]
+INFO 2025-09-01 04:15:44,896 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60955]
+INFO 2025-09-01 04:15:44,897 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60955]
+INFO 2025-09-01 04:15:44,907 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60957]
+INFO 2025-09-01 04:15:44,920 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60957]
+INFO 2025-09-01 04:15:47,870 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60957]
+INFO 2025-09-01 04:15:47,875 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60995]
+INFO 2025-09-01 04:15:47,882 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60995]
+INFO 2025-09-01 04:15:47,894 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60999]
+INFO 2025-09-01 04:15:47,909 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60999]
+INFO 2025-09-01 04:15:48,868 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:60999]
+INFO 2025-09-01 04:15:48,871 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61009]
+INFO 2025-09-01 04:15:48,879 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61009]
+INFO 2025-09-01 04:15:48,891 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61012]
+INFO 2025-09-01 04:15:48,900 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61012]
+INFO 2025-09-01 04:15:49,874 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61012]
+INFO 2025-09-01 04:15:49,877 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61023]
+INFO 2025-09-01 04:15:49,882 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61023]
+INFO 2025-09-01 04:15:49,895 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61027]
+INFO 2025-09-01 04:15:49,909 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61027]
+INFO 2025-09-01 04:15:50,869 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61027]
+INFO 2025-09-01 04:15:50,873 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61037]
+INFO 2025-09-01 04:15:50,880 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61037]
+INFO 2025-09-01 04:15:50,892 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61041]
+INFO 2025-09-01 04:15:50,907 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61041]
+INFO 2025-09-01 04:15:51,869 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61041]
+INFO 2025-09-01 04:15:51,872 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61050]
+INFO 2025-09-01 04:15:51,879 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61050]
+INFO 2025-09-01 04:15:51,892 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61053]
+INFO 2025-09-01 04:15:51,900 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61053]
+INFO 2025-09-01 04:15:54,871 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61053]
+INFO 2025-09-01 04:15:54,884 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61070]
+INFO 2025-09-01 04:15:54,895 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61070]
+INFO 2025-09-01 04:15:54,902 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61073]
+INFO 2025-09-01 04:15:54,918 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61073]
+INFO 2025-09-01 04:15:55,871 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61073]
+INFO 2025-09-01 04:15:55,874 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61080]
+INFO 2025-09-01 04:15:55,881 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61080]
+INFO 2025-09-01 04:15:55,894 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61085]
+INFO 2025-09-01 04:15:55,910 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61085]
+INFO 2025-09-01 04:15:56,869 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61085]
+INFO 2025-09-01 04:15:56,871 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61093]
+INFO 2025-09-01 04:15:56,878 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61093]
+INFO 2025-09-01 04:15:56,890 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61096]
+INFO 2025-09-01 04:15:56,898 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61096]
+INFO 2025-09-01 04:15:57,374 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61096]
+INFO 2025-09-01 04:15:57,378 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61099]
+INFO 2025-09-01 04:15:57,383 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61099]
+INFO 2025-09-01 04:15:57,392 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61102]
+INFO 2025-09-01 04:15:57,409 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61102]
+INFO 2025-09-01 04:15:57,898 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61102]
+INFO 2025-09-01 04:15:58,001 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61110]
+INFO 2025-09-01 04:15:58,038 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61110]
+INFO 2025-09-01 04:15:59,472 runserver [mHTTP OPTIONS /api/v1/collections/ 200 [0.02, 127.0.0.1:61122][0m
+INFO 2025-09-01 04:15:59,474 runserver [mHTTP OPTIONS /api/v1/collections/ 200 [0.03, 127.0.0.1:61121][0m
+INFO 2025-09-01 04:15:59,522 runserver [mHTTP GET /api/v1/collections/ 200 [0.04, 127.0.0.1:61121][0m
+INFO 2025-09-01 04:15:59,529 runserver [mHTTP OPTIONS /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/ 200 [0.00, 127.0.0.1:61122][0m
+WARNING 2025-09-01 04:15:59,600 log Not Found: /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/
+INFO 2025-09-01 04:15:59,601 runserver [mHTTP GET /api/v1/collections/ 200 [0.08, 127.0.0.1:61121][0m
+WARNING 2025-09-01 04:15:59,608 runserver [33mHTTP GET /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/ 404 [0.08, 127.0.0.1:61122][0m
+INFO 2025-09-01 04:15:59,639 runserver [mHTTP OPTIONS /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/ 200 [0.02, 127.0.0.1:61122][0m
+WARNING 2025-09-01 04:15:59,641 log Not Found: /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/
+WARNING 2025-09-01 04:15:59,642 runserver [33mHTTP GET /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/ 404 [0.03, 127.0.0.1:61121][0m
+WARNING 2025-09-01 04:15:59,666 log Not Found: /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/
+WARNING 2025-09-01 04:15:59,667 runserver [33mHTTP GET /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/ 404 [0.03, 127.0.0.1:61122][0m
+WARNING 2025-09-01 04:15:59,695 log Not Found: /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/
+WARNING 2025-09-01 04:15:59,696 runserver [33mHTTP GET /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/ 404 [0.03, 127.0.0.1:61121][0m
+INFO 2025-09-01 04:16:00,893 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61110]
+INFO 2025-09-01 04:16:00,896 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61132]
+INFO 2025-09-01 04:16:00,906 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61132]
+INFO 2025-09-01 04:16:01,887 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61132]
+INFO 2025-09-01 04:16:01,891 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61139]
+INFO 2025-09-01 04:16:01,908 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61139]
+INFO 2025-09-01 04:16:02,884 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61139]
+INFO 2025-09-01 04:16:02,886 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61146]
+INFO 2025-09-01 04:16:02,906 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61146]
+INFO 2025-09-01 04:16:03,385 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61146]
+INFO 2025-09-01 04:16:03,389 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61149]
+INFO 2025-09-01 04:16:03,404 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61149]
+INFO 2025-09-01 04:16:03,906 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61149]
+INFO 2025-09-01 04:16:03,909 runserver WebSocket HANDSHAKING /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61156]
+INFO 2025-09-01 04:16:03,926 runserver WebSocket CONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61156]
+INFO 2025-09-01 04:16:18,540 runserver WebSocket DISCONNECT /ws/chat/0685ee97-f3dd-4bc6-985f-6d0f52a5094f/ [127.0.0.1:61156]
+INFO 2025-09-01 04:16:29,667 runserver [mHTTP GET /api/v1/collections/ 200 [0.03, 127.0.0.1:61278][0m
+WARNING 2025-09-01 04:16:29,714 log Not Found: /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/
+WARNING 2025-09-01 04:16:29,714 runserver [33mHTTP GET /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/ 404 [0.04, 127.0.0.1:61284][0m
+INFO 2025-09-01 04:16:29,717 runserver [mHTTP GET /api/v1/collections/ 200 [0.05, 127.0.0.1:61278][0m
+WARNING 2025-09-01 04:16:29,775 log Not Found: /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/
+WARNING 2025-09-01 04:16:29,776 log Not Found: /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/
+WARNING 2025-09-01 04:16:29,776 runserver [33mHTTP GET /api/v1/collections/066f6ef5-f97d-418d-b667-1103a85bab9d/articles/ 404 [0.05, 127.0.0.1:61284][0m
+WARNING 2025-09-01 04:16:29,777 runserver [33mHTTP GET /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/ 404 [0.05, 127.0.0.1:61278][0m
+WARNING 2025-09-01 04:16:29,809 log Not Found: /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/
+WARNING 2025-09-01 04:16:29,810 runserver [33mHTTP GET /api/v1/collections/e570411c-e90c-46e7-a592-b8dd03cd67ee/articles/ 404 [0.02, 127.0.0.1:61278][0m
