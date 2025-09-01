@@ -2,6 +2,7 @@
 .git
 .gitignore
 .gitattributes
+backend/app.log
 
 # Documentation
 README.md

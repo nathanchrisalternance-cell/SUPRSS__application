@@ -107,6 +107,11 @@ class MessageCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Message
         fields = ['conversation', 'content']
+    
+    def create(self, validated_data):
+        """Créer un message avec l'expéditeur actuel"""
+        validated_data['sender'] = self.context['request'].user
+        return super().create(validated_data)
 
 
 class ConversationMemberSerializer(serializers.ModelSerializer):
@@ -125,13 +130,14 @@ class ConversationMemberSerializer(serializers.ModelSerializer):
 class ConversationSummarySerializer(serializers.ModelSerializer):
     """Serializer résumé pour les conversations"""
     
+    participants = UserMinimalSerializer(many=True, read_only=True)
     participants_count = serializers.SerializerMethodField()
     last_message_preview = serializers.SerializerMethodField()
     
     class Meta:
         model = Conversation
         fields = [
-            'id', 'name', 'participants_count', 'last_message_preview',
+            'id', 'name', 'participants', 'participants_count', 'last_message_preview',
             'last_message_at', 'created_at'
         ]
     

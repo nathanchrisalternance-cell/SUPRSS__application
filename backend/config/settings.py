@@ -32,6 +32,7 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django_prometheus',
     
     'django.contrib.admin',
@@ -49,7 +50,7 @@ INSTALLED_APPS = [
     'celery',
     'mptt',
     'drf_yasg',
-    'channels',
+
     
     'apps.accounts.apps.AccountsConfig',
     'apps.collections.apps.CollectionsConfig',
@@ -58,7 +59,7 @@ INSTALLED_APPS = [
     'apps.categories.apps.CategoriesAppConfig',
     'apps.interactions.apps.InteractionsConfig',
     'apps.messaging.apps.MessagingAppConfig',
-    # 'apps.notifications.apps.NotificationsAppConfig',
+    'apps.notifications.apps.NotificationsAppConfig',
     
     
 ]
@@ -89,6 +90,13 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
 
 
 MIDDLEWARE = [
@@ -201,8 +209,8 @@ SIMPLE_JWT = {
 AUTH_USER_MODEL = 'accounts.User'
 
 # Celery Configuration
-CELERY_BROKER_URL = 'memory://'
-CELERY_RESULT_BACKEND = 'rpc://'
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/1'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
@@ -211,8 +219,8 @@ CELERY_TIMEZONE = 'UTC'
 # Cache Configuration
 CACHES = {
     'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'unique-snowflake',
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': 'redis://localhost:6379/2',
     }
 }
 
@@ -264,7 +272,15 @@ CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
-            "hosts": [('redis', 6379)],
+            "hosts": [('localhost', 6379)],
+            "capacity": 1500,  # Nombre maximum de messages en attente
+            "expiry": 10,      # Expiration des messages en secondes
+            "group_expiry": 86400,  # Expiration des groupes en secondes
+            "channel_capacity": {
+                "http.request": 100,
+                "http.response!*": 100,
+                "websocket.send!*": 100,
+            },
         },
     },
 }

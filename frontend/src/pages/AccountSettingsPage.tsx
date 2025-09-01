@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 // API
 import api from '@/api';
-import { getUserProfile, updateUserProfile } from '@/api/users';
+import { users } from '../api/users';
 
 // UI
 import { Button } from '@/components/ui/button';
@@ -122,7 +122,7 @@ export default function ProfileSettings() {
   useEffect(() => {
     const loadProfile = async () => {
       try {
-        const profile = await getUserProfile(api)();
+        const profile = await users.getMyProfile(api)();
         setUser(profile);
         
         // Appliquer le thème des préférences
@@ -163,8 +163,8 @@ export default function ProfileSettings() {
 
     setSaving(true);
     try {
-      await updateUserProfile(api)(user);
-      const freshProfile = await getUserProfile(api)();
+      await users.updateProfile(api)(user);
+      const freshProfile = await users.getMyProfile(api)();
       setUser(freshProfile);
       
       // Toast success (remplace alert)

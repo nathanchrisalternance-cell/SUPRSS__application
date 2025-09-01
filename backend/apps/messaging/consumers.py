@@ -15,7 +15,7 @@ class ChatConsumer(AsyncJsonWebsocketConsumer):
         self.conversation_group_name = f'chat_{self.conversation_id}'
         
         # Vérifier que l'utilisateur est connecté
-        if self.scope["user"].is_anonymous:
+        if self.scope["user"] is None or self.scope["user"].is_anonymous:
             await self.close()
             return
         

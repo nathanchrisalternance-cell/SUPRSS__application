@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.core.mail import send_mail
 from django.conf import settings
 from django.shortcuts import get_object_or_404
+from django.db import models
 
 from .models import User, UserPreferences, OAuthProvider, EmailVerification, PasswordReset
 from .serializers import (
@@ -298,6 +299,32 @@ class UserViewSet(viewsets.ModelViewSet):
             user.save()
             return Response({'message': 'Mot de passe modifié avec succès'})
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated])
+    def search(self, request):
+        """Rechercher des utilisateurs par nom, prénom, email ou nom d'utilisateur"""
+        query = request.query_params.get('q', '').strip()
+        limit = int(request.query_params.get('limit', 10))
+        
+        if not query:
+            return Response({'results': []})
+        
+        # Recherche dans username, first_name, last_name, email
+        users = User.objects.filter(
+            models.Q(username__icontains=query) |
+            models.Q(first_name__icontains=query) |
+            models.Q(last_name__icontains=query) |
+            models.Q(email__icontains=query)
+        ).exclude(id=request.user.id)  # Exclure l'utilisateur connecté
+        
+        # Limiter le nombre de résultats
+        users = users[:limit]
+        
+        serializer = UserSerializer(users, many=True)
+        return Response({
+            'results': serializer.data,
+            'count': len(serializer.data)
+        })
 
 
 class UserPreferencesViewSet(viewsets.ModelViewSet):
