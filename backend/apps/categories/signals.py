@@ -8,7 +8,10 @@ from .models import (
 )
 from apps.feeds.models import Feed
 from apps.articles.models import Article
+import logging
 
+
+logger = logging.getLogger(__name__)
 # Import conditionnel pour éviter les imports circulaires
 try:
     from apps.collections.models import Collection
@@ -16,25 +19,44 @@ except ImportError:
     Collection = None
 
 
-@receiver(post_save, sender=Category)
-def update_category_counts(sender, instance, created, **kwargs):
-    """Mettre à jour les compteurs d'une catégorie"""
-    if created:
-        # Mettre à jour les compteurs de la catégorie
-        instance.update_counts()
+@receiver(post_save, sender=Feed)
+def update_feed_category_counts(sender, instance, created, **kwargs):
+    """Mettre à jour les compteurs de flux des catégories"""
+    try:
+        if instance.category and instance.category_id:
+            # Mettre à jour le compteur de la catégorie
+            instance.category.update_counts()
+            
+            # Mettre à jour les compteurs des catégories parentes
+            if instance.category.parent and instance.category.parent_id:
+                instance.category.parent.update_counts()
+            
+            # Invalider le cache
+            cache.delete(f'category_stats_{instance.category.id}')
+    except (Category.DoesNotExist, AttributeError) as e:
+        # Gérer les exceptions silencieusement ou logger l'erreur
+        logger.error(f"Erreur lors de la mise à jour des compteurs de catégorie: {e}")
+        print(f"Erreur lors de la mise à jour des compteurs de catégorie: {e}")
+
+# @receiver(post_save, sender=Category)
+# def update_category_counts(sender, instance, created, **kwargs):
+#     """Mettre à jour les compteurs d'une catégorie"""
+#     if created:
+#         # Mettre à jour les compteurs de la catégorie
+#         instance.update_counts()
         
-        # Mettre à jour les compteurs des catégories parentes
-        if instance.parent:
-            instance.parent.update_counts()
+#         # Mettre à jour les compteurs des catégories parentes
+#         if instance.parent:
+#             instance.parent.update_counts()
         
-        # Invalider le cache des statistiques
-        cache_keys = [
-            'category_stats_global',
-            f'category_stats_{instance.id}',
-            'category_tree_cache'
-        ]
-        for key in cache_keys:
-            cache.delete(key)
+#         # Invalider le cache des statistiques
+#         cache_keys = [
+#             'category_stats_global',
+#             f'category_stats_{instance.id}',
+#             'category_tree_cache'
+#         ]
+#         for key in cache_keys:
+#             cache.delete(key)
 
 
 @receiver(post_delete, sender=Category)

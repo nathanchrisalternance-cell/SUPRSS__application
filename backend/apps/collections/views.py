@@ -80,7 +80,8 @@ class CollectionViewSet(viewsets.ModelViewSet, CollectionPermissionMixin):
         serializer = CollectionMemberSerializer(members, many=True)
         return Response(serializer.data)
     
-    @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated, CanManageMembers])
+    # @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated, CanManageMembers])
+    @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated])
     def invite(self, request, pk=None):
         """Inviter un utilisateur à rejoindre la collection"""
         collection = self.get_object()
