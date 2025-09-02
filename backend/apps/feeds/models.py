@@ -82,12 +82,14 @@ class FeedCategory(models.Model):
         return ancestors
     
     def update_counts(self):
-        """Mettre à jour les compteurs de la catégorie (version simplifiée)"""
+        """Mettre à jour les compteurs de la catégorie (version simplifiée)
+        Compat: ne persiste rien sur ce modèle, retourne juste le nombre de feeds.
+        """
         from apps.feeds.models import Feed
         
         # Compter les flux directs
-        self.feeds_count = Feed.objects.filter(category=self).count()
-        self.save(update_fields=['feeds_count'])
+        feeds_count = Feed.objects.filter(category=self).count()
+        return feeds_count
 
 
 
