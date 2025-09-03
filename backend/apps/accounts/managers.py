@@ -1,4 +1,3 @@
-
 from django.contrib.auth.models import BaseUserManager
 
 
@@ -21,11 +20,14 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
         extra_fields.setdefault('is_active', True)
-        
+
         if extra_fields.get('is_staff') is not True:
             raise ValueError('Le superuser doit avoir is_staff=True.')
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Le superuser doit avoir is_superuser=True.')
-        
-        return self.create_user(email, username, password, **extra_fields)
 
+        # ✅ Vérifie si le superuser existe déjà
+        if self.model.objects.filter(username=username).exists():
+            return self.model.objects.get(username=username)
+
+        return self.create_user(email, username, password, **extra_fields)

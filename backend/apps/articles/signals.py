@@ -16,8 +16,9 @@ def update_feed_article_count(sender, instance, created, **kwargs):
     if created:
         # Incrémenter le compteur d'articles du flux
         feed = instance.feed
-        feed.article_count = feed.articles.count()
-        feed.save(update_fields=['article_count'])
+        # Utiliser le champ existant sur Feed: articles_count
+        feed.articles_count = feed.articles.count()
+        feed.save(update_fields=['articles_count'])
         
         # Mettre à jour les statistiques de la collection
         update_collection_stats(instance)
@@ -36,8 +37,8 @@ def update_feed_article_count(sender, instance, created, **kwargs):
 def decrease_feed_article_count(sender, instance, **kwargs):
     """Diminuer le compteur d'articles d'un flux"""
     feed = instance.feed
-    feed.article_count = feed.articles.count()
-    feed.save(update_fields=['article_count'])
+    feed.articles_count = feed.articles.count()
+    feed.save(update_fields=['articles_count'])
     
     # Mettre à jour les statistiques de la collection
     update_collection_stats(instance)
@@ -128,16 +129,22 @@ def update_collection_article_stats(sender, instance, created, **kwargs):
         collection = instance.collection
         
         # Mettre à jour le compteur d'articles de la collection
-        collection.article_count = collection.article_memberships.count()
+        if hasattr(collection, 'article_count'):
+            collection.article_count = collection.article_memberships.count()
         
         # Mettre à jour le compteur de mots et temps de lecture
         articles = collection.article_memberships.all()
         total_words = sum(article.article.word_count for article in articles)
         total_reading_time = sum(article.article.reading_time for article in articles)
         
-        collection.total_words = total_words
-        collection.total_reading_time = total_reading_time
-        collection.save(update_fields=['article_count', 'total_words', 'total_reading_time'])
+        if hasattr(collection, 'total_words'):
+            collection.total_words = total_words
+        if hasattr(collection, 'total_reading_time'):
+            collection.total_reading_time = total_reading_time
+        
+        update_fields = [f for f in ['article_count', 'total_words', 'total_reading_time'] if hasattr(collection, f)]
+        if update_fields:
+            collection.save(update_fields=update_fields)
         
         # Invalider le cache des statistiques de la collection
         cache.delete(f'collection_stats_{collection.id}')
@@ -148,19 +155,22 @@ def decrease_collection_article_stats(sender, instance, **kwargs):
     """Diminuer les statistiques d'articles d'une collection"""
     collection = instance.collection
     
-    # Mettre à jour le compteur d'articles de la collection
-    collection.article_count = collection.article_memberships.count()
+    if hasattr(collection, 'article_count'):
+        collection.article_count = collection.article_memberships.count()
     
-    # Mettre à jour le compteur de mots et temps de lecture
     articles = collection.article_memberships.all()
     total_words = sum(article.article.word_count for article in articles)
     total_reading_time = sum(article.article.reading_time for article in articles)
     
-    collection.total_words = total_words
-    collection.total_reading_time = total_reading_time
-    collection.save(update_fields=['article_count', 'total_words', 'total_reading_time'])
+    if hasattr(collection, 'total_words'):
+        collection.total_words = total_words
+    if hasattr(collection, 'total_reading_time'):
+        collection.total_reading_time = total_reading_time
     
-    # Invalider le cache des statistiques de la collection
+    update_fields = [f for f in ['article_count', 'total_words', 'total_reading_time'] if hasattr(collection, f)]
+    if update_fields:
+        collection.save(update_fields=update_fields)
+    
     cache.delete(f'collection_stats_{collection.id}')
 
 
@@ -183,19 +193,22 @@ def update_collection_stats(article):
     for article_collection in collections:
         collection = article_collection.collection
         
-        # Mettre à jour le compteur d'articles
-        collection.article_count = collection.article_memberships.count()
+        if hasattr(collection, 'article_count'):
+            collection.article_count = collection.article_memberships.count()
         
-        # Mettre à jour le compteur de mots et temps de lecture
         articles = collection.article_memberships.all()
         total_words = sum(article.article.word_count for article in articles)
         total_reading_time = sum(article.article.reading_time for article in articles)
         
-        collection.total_words = total_words
-        collection.total_reading_time = total_reading_time
-        collection.save(update_fields=['article_count', 'total_words', 'total_reading_time'])
+        if hasattr(collection, 'total_words'):
+            collection.total_words = total_words
+        if hasattr(collection, 'total_reading_time'):
+            collection.total_reading_time = total_reading_time
         
-        # Invalider le cache des statistiques de la collection
+        update_fields = [f for f in ['article_count', 'total_words', 'total_reading_time'] if hasattr(collection, f)]
+        if update_fields:
+            collection.save(update_fields=update_fields)
+        
         cache.delete(f'collection_stats_{collection.id}')
 
 
@@ -209,11 +222,7 @@ def update_article_content_cache(sender, instance, **kwargs):
 @receiver(post_save, sender=Article)
 def update_article_search_index(sender, instance, **kwargs):
     """Mettre à jour l'index de recherche pour un article"""
-    # Ici, on pourrait intégrer avec un moteur de recherche comme Elasticsearch
-    # Pour l'instant, on invalide juste le cache
     cache.delete(f'article_search_{instance.id}')
-    
-    # Invalider aussi le cache des résultats de recherche
     cache.delete('article_search_results')
 
 
@@ -221,8 +230,6 @@ def update_article_search_index(sender, instance, **kwargs):
 def notify_collection_members(sender, instance, created, **kwargs):
     """Notifier les membres des collections quand un nouvel article est ajouté"""
     if created:
-        # Ici, on pourrait envoyer des notifications aux membres des collections
-        # qui contiennent cet article
         pass
 
 
@@ -233,38 +240,39 @@ def update_user_reading_stats(sender, instance, **kwargs):
         user = instance.user
         
         # Mettre à jour le compteur d'articles lus
-        user.read_articles_count = user.article_interactions.filter(
-            interaction_type='read',
-            value=True
-        ).count()
+        if hasattr(user, 'read_articles_count'):
+            user.read_articles_count = user.article_interactions.filter(
+                interaction_type='read',
+                value=True
+            ).count()
         
         # Mettre à jour le temps de lecture total
-        read_articles = Article.objects.filter(
-            user_interactions__user=user,
-            user_interactions__interaction_type='read',
-            user_interactions__value=True
-        )
-        total_reading_time = sum(article.reading_time for article in read_articles)
-        user.total_reading_time = total_reading_time
+        if hasattr(user, 'total_reading_time'):
+            read_articles = Article.objects.filter(
+                user_interactions__user=user,
+                user_interactions__interaction_type='read',
+                user_interactions__value=True
+            )
+            total_reading_time = sum(article.reading_time for article in read_articles)
+            user.total_reading_time = total_reading_time
         
-        user.save(update_fields=['read_articles_count', 'total_reading_time'])
+        update_fields = [f for f in ['read_articles_count', 'total_reading_time'] if hasattr(user, f)]
+        if update_fields:
+            user.save(update_fields=update_fields)
         
-        # Invalider le cache des statistiques utilisateur
         cache.delete(f'user_stats_{user.id}')
 
 
 @receiver(post_save, sender=Article)
 def update_feed_last_article_date(sender, instance, created, **kwargs):
-    """Mettre à jour la date du dernier article d'un flux"""
+    """Mettre à jour la date du dernier article d'un flux (si le champ existe)"""
     if created:
         feed = instance.feed
-        
-        # Mettre à jour la date du dernier article si nécessaire
-        if not feed.last_article_date or instance.published_date > feed.last_article_date:
-            feed.last_article_date = instance.published_date
-            feed.save(update_fields=['last_article_date'])
-        
-        # Invalider le cache des statistiques du flux
+        # Mettre à jour uniquement si le champ existe sur le modèle
+        if hasattr(feed, 'last_article_date'):
+            if not feed.last_article_date or instance.published_date > feed.last_article_date:
+                feed.last_article_date = instance.published_date
+                feed.save(update_fields=['last_article_date'])
         cache.delete(f'feed_stats_{feed.id}')
 
 
@@ -273,10 +281,9 @@ def update_category_article_count(sender, instance, created, **kwargs):
     """Mettre à jour le compteur d'articles des catégories"""
     if created:
         for category in instance.categories.all():
-            category.article_count = category.articles.count()
-            category.save(update_fields=['article_count'])
-            
-            # Invalider le cache des statistiques de la catégorie
+            if hasattr(category, 'article_count'):
+                category.article_count = category.articles.count()
+                category.save(update_fields=['article_count'])
             cache.delete(f'category_stats_{category.id}')
 
 
@@ -284,8 +291,7 @@ def update_category_article_count(sender, instance, created, **kwargs):
 def decrease_category_article_count(sender, instance, **kwargs):
     """Diminuer le compteur d'articles des catégories"""
     for category in instance.categories.all():
-        category.article_count = category.articles.count()
-        category.save(update_fields=['article_count'])
-        
-        # Invalider le cache des statistiques de la catégorie
+        if hasattr(category, 'article_count'):
+            category.article_count = category.articles.count()
+            category.save(update_fields=['article_count'])
         cache.delete(f'category_stats_{category.id}') 

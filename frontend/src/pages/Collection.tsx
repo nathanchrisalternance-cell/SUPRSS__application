@@ -1,4 +1,3 @@
-// pages/CollectionPage.tsx
 import { JSX, useCallback, useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,8 +8,10 @@ import {
   X,
   Trash,
   ExternalLink,
+  Users,
 } from "lucide-react";
 import CollectionModal from "@/components/CollectionModale";
+import CollectionMembersModal from "@/components/CollectionMembersModal";
 import { Collection, Article } from "@/types/collection";
 import { collectionsApi } from "@/api/collections/collections";
 
@@ -25,58 +26,58 @@ export default function CollectionPage(): JSX.Element {
     "overview"
   );
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isMembersModalOpen, setIsMembersModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load collections from API
-  useEffect(() => {
-   // Dans CollectionPage.tsx - modifiez la fonction loadCollections
-const loadCollections = async () => {
-  try {
-    setIsLoading(true);
-    const data = await collectionsApi.getCollections();
-    
-    if (Array.isArray(data)) {
-      setCollections(data);
+  // Load collections from API for the connected user
+  const loadUserCollections = useCallback(async () => {
+    try {
+      setIsLoading(true);
       
-      const articlesMap: Record<string, Article[]> = {};
-      for (const collection of data) {
-        if (collection.id) {
-          try {
-            const articles = await collectionsApi.getCollectionArticles(collection.id);
-            articlesMap[collection.id] = articles;
-          } catch (error) {
-            console.error(`Error loading articles for collection ${collection.id}:`, error);
-            articlesMap[collection.id] = [];
+      // Utiliser la nouvelle méthode pour récupérer les collections de l'utilisateur
+      const data = await collectionsApi.getUserCollections();
+      
+      // Vérifier si data est un tableau
+      if (Array.isArray(data)) {
+        setCollections(data);
+        
+        // Load articles for each collection (seulement si l'utilisateur est propriétaire)
+        const articlesMap: Record<string, Article[]> = {};
+        for (const collection of data) {
+          if (collection.id && collection.is_owner) {
+            try {
+              const articles = await collectionsApi.getCollectionArticles(collection.id);
+              articlesMap[collection.id] = articles;
+            } catch (error) {
+              console.error(`Error loading articles for collection ${collection.id}:`, error);
+              articlesMap[collection.id] = [];
+            }
           }
         }
+        setCollectionArticles(articlesMap);
+      } else {
+        console.error('Expected array but got:', data);
+        setCollections([]);
       }
-      setCollectionArticles(articlesMap);
-    } else {
-      console.error('Expected array but got:', data);
+    } catch (error) {
+      console.error("Error loading user collections:", error);
+      // Afficher un message d'erreur plus précis
+      if (error.response?.status === 401) {
+        alert("Session expirée. Veuillez vous reconnecter.");
+      } else if (error.response?.status === 403) {
+        alert("Vous n'avez pas les permissions nécessaires.");
+      } else {
+        alert("Erreur lors du chargement de vos collections. Vérifiez votre connexion.");
+      }
       setCollections([]);
+    } finally {
+      setIsLoading(false);
     }
-  } catch (error) {
-    console.error("Error loading collections:", error);
-    // Gestion spécifique des erreurs
-    if (error.response?.status === 401) {
-      alert("Session expirée. Veuillez vous reconnecter.");
-    } else if (error.response?.status === 403) {
-      alert("Vous n'avez pas les permissions nécessaires.");
-    } else if (error.response?.status === 404) {
-      // L'endpoint /articles/ n'existe peut-être pas encore
-      setCollections(error.response.data.results || error.response.data || []);
-      setCollectionArticles({});
-    } else {
-      alert("Erreur lors du chargement des collections. Vérifiez votre connexion.");
-    }
-    setCollections([]);
-  } finally {
-    setIsLoading(false);
-  }
-};
-
-    loadCollections();
   }, []);
+
+  useEffect(() => {
+    loadUserCollections();
+  }, [loadUserCollections]);
 
   const handleCollectionCreated = (newCollection: Collection) => {
     setCollections(prev => [newCollection, ...prev]);
@@ -92,8 +93,13 @@ const loadCollections = async () => {
   }, []);
 
   const openCollectionModal = useCallback((col: Collection) => {
-    setSelectedCollection(col);
-    setModalView("overview");
+    // Vérifier que l'utilisateur est propriétaire avant d'ouvrir le modal
+    if (col.is_owner) {
+      setSelectedCollection(col);
+      setModalView("overview");
+    } else {
+      alert("Vous n'avez pas les permissions pour modifier cette collection.");
+    }
   }, []);
 
   const closeModal = useCallback(() => {
@@ -187,7 +193,7 @@ const loadCollections = async () => {
     }
   };
 
-  // Remove entire collection
+  // Remove entire collection (vérifier les permissions)
   const deleteCollection = async (id: string) => {
     if (!confirm("Supprimer la collection ? Cette action est irreversible."))
       return;
@@ -203,7 +209,11 @@ const loadCollections = async () => {
       if (selectedCollection?.id === id) closeModal();
     } catch (error) {
       console.error("Error deleting collection:", error);
-      alert("Erreur lors de la suppression de la collection");
+      if (error.response?.status === 403) {
+        alert("Vous n'avez pas les permissions pour supprimer cette collection.");
+      } else {
+        alert("Erreur lors de la suppression de la collection");
+      }
     }
   };
 
@@ -222,11 +232,10 @@ const loadCollections = async () => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-            Collections
+            Mes Collections
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Gérez vos regroupements d'articles et organisez vos flux selon vos
-            besoins.
+            Gérez vos collections personnelles d'articles.
           </p>
         </div>
 
@@ -244,7 +253,7 @@ const loadCollections = async () => {
       {/* Loading state */}
       {isLoading && (
         <div className="text-center py-8">
-          <p className="text-gray-500">Chargement des collections...</p>
+          <p className="text-gray-500">Chargement de vos collections...</p>
         </div>
       )}
 
@@ -255,17 +264,29 @@ const loadCollections = async () => {
             collections.map((collection) => (
               <Card
                 key={collection.id}
-                className="shadow-md border rounded-2xl bg-white dark:bg-gray-800 hover:shadow-lg transition-shadow"
+                className="shadow-md border-2 rounded-2xl hover:shadow-lg transition-all duration-200"
+                style={{
+                  borderColor: collection.color || "#e5e7eb",
+                  backgroundColor: collection.color ? `${collection.color}1A` : undefined,
+                }}
               >
                 <CardContent className="p-4 space-y-3">
                   <div className="flex justify-between items-start">
                     <div className="min-w-0">
-                      <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 line-clamp-2">
+                      <h3
+                        className="font-semibold text-lg line-clamp-2"
+                        style={{ color: collection.color || "#111827" }}
+                      >
                         {collection.name}
                       </h3>
                       <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mt-1">
                         {collection.description}
                       </p>
+                      {!collection.is_owner && (
+                        <p className="text-xs text-blue-500 mt-1">
+                          Collection partagée
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex flex-col items-end gap-2">
@@ -282,14 +303,16 @@ const loadCollections = async () => {
                           }`}
                         />
                       </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => deleteCollection(collection.id!)}
-                        title="Supprimer"
-                      >
-                        <Trash className="w-4 h-4 text-red-500" />
-                      </Button>
+                      {collection.is_owner && (
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => deleteCollection(collection.id!)}
+                          title="Supprimer"
+                        >
+                          <Trash className="w-4 text-red-500" />
+                        </Button>
+                      )}
                     </div>
                   </div>
 
@@ -297,7 +320,11 @@ const loadCollections = async () => {
                     {collection.tags?.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
+                        className="px-2 py-1 text-xs rounded-full"
+                        style={{
+                          backgroundColor: collection.color ? `${collection.color}30` : "#f3f4f6",
+                          color: collection.color || "#374151",
+                        }}
                       >
                         #{t}
                       </span>
@@ -317,16 +344,18 @@ const loadCollections = async () => {
                       >
                         Voir
                       </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setSelectedCollection(collection);
-                          setModalView("explorer");
-                        }}
-                      >
-                        Explorer
-                      </Button>
+                      {collection.is_owner && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            setSelectedCollection(collection);
+                            setModalView("explorer");
+                          }}
+                        >
+                          Explorer
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </CardContent>
@@ -334,7 +363,7 @@ const loadCollections = async () => {
             ))
           ) : (
             <p className="text-gray-500 dark:text-gray-400 col-span-full text-center">
-              Aucune collection disponible
+              Aucune collection disponible. Créez votre première collection !
             </p>
           )}
         </div>
@@ -375,10 +404,24 @@ const loadCollections = async () => {
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     {selectedCollection.description || "Aucune description"}
                   </p>
+                  {!selectedCollection.is_owner && (
+                    <p className="text-xs text-blue-500 mt-1">
+                      Collection créée par {selectedCollection.created_by_username}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
+                {/* Bouton pour gérer les membres */}
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => setIsMembersModalOpen(true)}
+                  title="Gérer les membres"
+                >
+                  <Users className="w-5 h-5" />
+                </Button>
                 <Button
                   size="icon"
                   variant="ghost"
@@ -407,7 +450,11 @@ const loadCollections = async () => {
                       {selectedCollection.tags?.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
+                          className="px-2 py-1 text-xs rounded-full"
+                          style={{
+                            backgroundColor: selectedCollection.color ? `${selectedCollection.color}30` : "#f3f4f6",
+                            color: selectedCollection.color || "#374151",
+                          }}
                         >
                           #{t}
                         </span>
@@ -421,30 +468,32 @@ const loadCollections = async () => {
 
                     <div className="flex gap-2">
                       <Button onClick={goToExplorer}>Explorer</Button>
-                      <Button
-                        variant="outline"
-                        onClick={() => {
-                          // Quick edit name (prompt for simplicity)
-                          const newName = prompt(
-                            "Modifier le nom de la collection",
-                            selectedCollection.name
-                          );
-                          if (newName !== null && newName.trim() !== "") {
-                            setCollections((prev) =>
-                              prev.map((c) =>
-                                c.id === selectedCollection.id
-                                  ? { ...c, name: newName }
-                                  : c
-                              )
+                      {selectedCollection.is_owner && (
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            // Quick edit name (prompt for simplicity)
+                            const newName = prompt(
+                              "Modifier le nom de la collection",
+                              selectedCollection.name
                             );
-                            setSelectedCollection((prev) =>
-                              prev ? { ...prev, name: newName } : prev
-                            );
-                          }
-                        }}
-                      >
-                        Renommer
-                      </Button>
+                            if (newName !== null && newName.trim() !== "") {
+                              setCollections((prev) =>
+                                prev.map((c) =>
+                                  c.id === selectedCollection.id
+                                    ? { ...c, name: newName }
+                                    : c
+                                )
+                              );
+                              setSelectedCollection((prev) =>
+                                prev ? { ...prev, name: newName } : prev
+                              );
+                            }
+                          }}
+                        >
+                          Renommer
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </>
@@ -456,116 +505,118 @@ const loadCollections = async () => {
                       Articles (
                       {(collectionArticles[selectedCollection.id!] ?? []).length})
                     </h4>
-                    <div className="flex items-center gap-2">
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="file"
-                          accept="application/json"
-                          onChange={(e) => {
-                            const f = e.target.files?.[0];
-                            if (!f) return;
-                            const reader = new FileReader();
-                            reader.onload = (ev) => {
-                              try {
-                                const imported = JSON.parse(
-                                  String(ev.target?.result)
-                                ) as Article[];
-                                // merge without duplicates by id
-                                setCollectionArticles((prev) => {
-                                  const current = prev[selectedCollection.id!] ?? [];
-                                  const ids = new Set(current.map((a) => a.id));
-                                  const merged = [
-                                    ...current,
-                                    ...imported.filter((a) => !ids.has(a.id)),
-                                  ];
-                                  return {
-                                    ...prev,
-                                    [selectedCollection.id!]: merged,
-                                  };
-                                });
-                                // update count
-                                setCollections((prev) =>
-                                  prev.map((c) =>
-                                    c.id === selectedCollection.id
-                                      ? {
-                                          ...c,
-                                          articles_count:
-                                            (prev.find(
-                                              (x) => x.id === selectedCollection.id
-                                            )?.articles_count ?? 0) +
-                                            imported.filter(
-                                              (a) =>
-                                                !(
-                                                  prev[selectedCollection.id!] ?? []
-                                                ).some((x) => x.id === a.id)
-                                            ).length,
-                                        }
-                                      : c
-                                  )
-                                );
-                              } catch (err) {
-                                alert("Fichier JSON invalide.");
-                              }
-                            };
-                            reader.readAsText(f);
-                            // reset input
-                            (e.target as HTMLInputElement).value = "";
-                          }}
-                          className="hidden"
-                          id="import-articles"
-                        />
+                    {selectedCollection.is_owner && (
+                      <div className="flex items-center gap-2">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="file"
+                            accept="application/json"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              const reader = new FileReader();
+                              reader.onload = (ev) => {
+                                try {
+                                  const imported = JSON.parse(
+                                    String(ev.target?.result)
+                                  ) as Article[];
+                                  // merge without duplicates by id
+                                  setCollectionArticles((prev) => {
+                                    const current = prev[selectedCollection.id!] ?? [];
+                                    const ids = new Set(current.map((a) => a.id));
+                                    const merged = [
+                                      ...current,
+                                      ...imported.filter((a) => !ids.has(a.id)),
+                                    ];
+                                    return {
+                                      ...prev,
+                                      [selectedCollection.id!]: merged,
+                                    };
+                                  });
+                                  // update count
+                                  setCollections((prev) =>
+                                    prev.map((c) =>
+                                      c.id === selectedCollection.id
+                                        ? {
+                                            ...c,
+                                            articles_count:
+                                              (prev.find(
+                                                (x) => x.id === selectedCollection.id
+                                              )?.articles_count ?? 0) +
+                                              imported.filter(
+                                                (a) =>
+                                                  !(
+                                                    prev[selectedCollection.id!] ?? []
+                                                  ).some((x) => x.id === a.id)
+                                              ).length,
+                                          }
+                                        : c
+                                    )
+                                  );
+                                } catch (err) {
+                                  alert("Fichier JSON invalide.");
+                                }
+                              };
+                              reader.readAsText(f);
+                              // reset input
+                              (e.target as HTMLInputElement).value = "";
+                            }}
+                            className="hidden"
+                            id="import-articles"
+                          />
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                              document.getElementById("import-articles")?.click()
+                            }
+                          >
+                            Importer JSON
+                          </Button>
+                        </label>
+
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() =>
-                            document.getElementById("import-articles")?.click()
-                          }
+                          onClick={() => {
+                            // export current collection articles
+                            const arr = collectionArticles[selectedCollection.id!] ?? [];
+                            const blob = new Blob([JSON.stringify(arr, null, 2)], {
+                              type: "application/json",
+                            });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement("a");
+                            a.href = url;
+                            a.download = `${selectedCollection.name.replace(
+                              /\s+/g,
+                              "_"
+                            )}_articles.json`;
+                            a.click();
+                            URL.revokeObjectURL(url);
+                          }}
                         >
-                          Importer JSON
+                          Exporter JSON
                         </Button>
-                      </label>
 
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          // export current collection articles
-                          const arr = collectionArticles[selectedCollection.id!] ?? [];
-                          const blob = new Blob([JSON.stringify(arr, null, 2)], {
-                            type: "application/json",
-                          });
-                          const url = URL.createObjectURL(blob);
-                          const a = document.createElement("a");
-                          a.href = url;
-                          a.download = `${selectedCollection.name.replace(
-                            /\s+/g,
-                            "_"
-                          )}_articles.json`;
-                          a.click();
-                          URL.revokeObjectURL(url);
-                        }}
-                      >
-                        Exporter JSON
-                      </Button>
-
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => {
-                          // quick add (prompt)
-                          const title = prompt("Titre de l'article");
-                          if (!title) return;
-                          const source = prompt("Source (ex: Blog)") ?? "Manuel";
-                          addArticleToCollection(selectedCollection.id!, {
-                            title,
-                            source,
-                            tags: [],
-                          });
-                        }}
-                      >
-                        <Plus className="w-4 h-4" /> Ajouter
-                      </Button>
-                    </div>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            // quick add (prompt)
+                            const title = prompt("Titre de l'article");
+                            if (!title) return;
+                            const source = prompt("Source (ex: Blog)") ?? "Manuel";
+                            addArticleToCollection(selectedCollection.id!, {
+                              title,
+                              source,
+                              tags: [],
+                            });
+                          }}
+                        >
+                          <Plus className="w-4 h-4" /> Ajouter
+                        </Button>
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid md:grid-cols-1 gap-3">
@@ -591,7 +642,11 @@ const loadCollections = async () => {
                               {article.tags.map((t) => (
                                 <span
                                   key={t}
-                                  className="text-xs bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded"
+                                  className="text-xs px-2 py-1 rounded"
+                                  style={{
+                                    backgroundColor: selectedCollection.color ? `${selectedCollection.color}30` : "#f3f4f6",
+                                    color: selectedCollection.color || "#374151",
+                                  }}
                                 >
                                   #{t}
                                 </span>
@@ -640,34 +695,36 @@ const loadCollections = async () => {
                                 )}
                               </Button>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Button
-                                size="icon"
-                                variant="ghost"
-                                onClick={() => {
-                                  if (
-                                    confirm(
-                                      "Supprimer cet article de la collection ?"
+                            {selectedCollection.is_owner && (
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  size="icon"
+                                  variant="ghost"
+                                  onClick={() => {
+                                    if (
+                                      confirm(
+                                        "Supprimer cet article de la collection ?"
+                                      )
                                     )
-                                  )
-                                    removeArticleFromCollection(
-                                      selectedCollection.id!,
-                                      article.id
-                                    );
-                                }}
-                              >
-                                <Trash className="w-4 h-4 text-red-500" />
-                              </Button>
-                              {article.link && (
-                                <a
-                                  href={article.link}
-                                  target="_blank"
-                                  rel="noreferrer"
+                                      removeArticleFromCollection(
+                                        selectedCollection.id!,
+                                        article.id
+                                      );
+                                  }}
                                 >
-                                  <ExternalLink className="w-4 h-4 text-blue-600" />
-                                </a>
-                              )}
-                            </div>
+                                  <Trash className="w-4 h-4 text-red-500" />
+                                </Button>
+                                {article.link && (
+                                  <a
+                                    href={article.link}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    <ExternalLink className="w-4 h-4 text-blue-600" />
+                                  </a>
+                                )}
+                              </div>
+                            )}
                           </div>
                         </div>
                       )
@@ -699,7 +756,7 @@ const loadCollections = async () => {
                   <Button onClick={() => setModalView("explorer")}>
                     Explorer
                   </Button>
-                ) : (
+                ) : selectedCollection.is_owner && (
                   <Button
                     variant="destructive"
                     onClick={() => {
@@ -730,6 +787,16 @@ const loadCollections = async () => {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Modal de gestion des membres */}
+      {selectedCollection && (
+        <CollectionMembersModal
+          isOpen={isMembersModalOpen}
+          onClose={() => setIsMembersModalOpen(false)}
+          collection={selectedCollection}
+          onUpdate={loadUserCollections}
+        />
       )}
     </div>
   );

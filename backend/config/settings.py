@@ -209,8 +209,10 @@ SIMPLE_JWT = {
 AUTH_USER_MODEL = 'accounts.User'
 
 # Celery Configuration
-CELERY_BROKER_URL = 'redis://localhost:6379/0'
-CELERY_RESULT_BACKEND = 'redis://localhost:6379/1'
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
@@ -220,9 +222,11 @@ CELERY_TIMEZONE = 'UTC'
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': 'redis://localhost:6379/2',
+        'LOCATION': os.getenv("REDIS_URL", "redis://redis:6379/0") + "2",
     }
 }
+
+
 
 # Email Configuration (pour les invitations)
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # Console pour dev
@@ -247,7 +251,7 @@ LOGGING = {
         'file': {  # Write logs to a file
             'level': 'INFO',
             'class': 'logging.FileHandler',
-            'filename': os.path.join(BASE_DIR, 'app.log'),  # Log file path
+            'filename': os.path.join(BASE_DIR, 'logs', 'app.log'),  # Log file path
             'formatter': 'verbose',  # Use the verbose format
         },
         'prometheus': {  # Send logs to Prometheus (custom handler)
@@ -272,10 +276,10 @@ CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
-            "hosts": [('localhost', 6379)],
-            "capacity": 1500,  # Nombre maximum de messages en attente
-            "expiry": 10,      # Expiration des messages en secondes
-            "group_expiry": 86400,  # Expiration des groupes en secondes
+            "hosts": [(os.getenv("REDIS_HOST", "redis"), 6379)],
+            "capacity": 1500,
+            "expiry": 10,
+            "group_expiry": 86400,
             "channel_capacity": {
                 "http.request": 100,
                 "http.response!*": 100,
@@ -284,3 +288,4 @@ CHANNEL_LAYERS = {
         },
     },
 }
+

@@ -271,9 +271,14 @@ class UserViewSet(viewsets.ModelViewSet):
         serializer = UserProfileSerializer(request.user)
         return Response(serializer.data)
     
-    @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated])
+    @action(detail=False, methods=['get', 'patch'], permission_classes=[IsAuthenticated])
     def profile(self, request):
-        """Récupérer le profil complet de l'utilisateur connecté"""
+        """GET: profil complet, PATCH: mise à jour partielle du profil"""
+        if request.method.lower() == 'patch':
+            serializer = UserUpdateSerializer(request.user, data=request.data, partial=True)
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+            return Response(UserSerializer(request.user).data)
         serializer = UserProfileSerializer(request.user)
         return Response(serializer.data)
     

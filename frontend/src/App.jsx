@@ -13,6 +13,7 @@ import ForumDiscussion from "./pages/ForumDiscussion";
 import ArticlesList from "./pages/ArticleManagement";
 import FluxPage from "./pages/Feed";
 import Collection from "./pages/Collection";
+import Category from "./pages/FeedCategory";
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
                <Route path="article" element={<ArticlesList />} />
              <Route path="fluxPage" element={<FluxPage />} />
              <Route path="collection" element={<Collection />} />
+              <Route path="category" element={<Category />} />
           </Route>
           <Route path="/signIn" element={<SignInPage />} />
           <Route path="/signUp" element={<SignUpPage />} />

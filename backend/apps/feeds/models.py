@@ -161,7 +161,7 @@ class Feed(models.Model):
         validators=[URLValidator()]
     )
     description = models.TextField(blank=True, verbose_name="Description")
-    
+   
     # Relations
     source = models.ForeignKey(
         FeedSource,

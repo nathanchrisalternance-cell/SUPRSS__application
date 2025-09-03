@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from "react";
-
+import type { Feed } from "@/api/feeds"; // ✅ Importe le vrai Feed
 // ---------- Types ----------
 export type Article = {
   id: string;
@@ -15,15 +15,7 @@ export type Article = {
   tags: string[];
 };
 
-export type Feed = {
-  id: string;
-  title: string;
-  url: string;
-  description?: string;
-  categories: string[];
-  updateFrequency: "1h" | "6h" | "daily";
-  status: "active" | "inactive";
-};
+
 
 export type Collection = {
   id: string;
@@ -38,33 +30,7 @@ const daysAgo = (n: number) =>
   new Date(today.getTime() - n * 24 * 60 * 60 * 1000).toISOString();
 
 const MOCK_FEEDS: Feed[] = [
-  {
-    id: "feed-lemonde",
-    title: "Le Monde – Une",
-    url: "https://www.lemonde.fr/rss/une.xml",
-    description: "Le Monde – Actualités",
-    categories: ["actualité", "france"],
-    updateFrequency: "6h",
-    status: "active",
-  },
-  {
-    id: "feed-hn",
-    title: "Hacker News",
-    url: "https://news.ycombinator.com/rss",
-    description: "Top news in tech",
-    categories: ["tech", "dev"],
-    updateFrequency: "1h",
-    status: "active",
-  },
-  {
-    id: "feed-yt-ai",
-    title: "YouTube – AI Channel",
-    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCH6ppHEvV3_WIXEwmhv9HEg",
-    description: "AI talks & videos",
-    categories: ["ai", "video"],
-    updateFrequency: "daily",
-    status: "active",
-  },
+ 
 ];
 
 const MOCK_COLLECTIONS: Collection[] = [

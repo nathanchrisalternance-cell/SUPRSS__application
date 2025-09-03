@@ -77,13 +77,15 @@ class ArticleCommentSerializer(serializers.ModelSerializer):
     user = UserMinimalSerializer(read_only=True)
     reply_count = serializers.IntegerField(read_only=True)
     replies = serializers.SerializerMethodField()
+    like_count = serializers.SerializerMethodField()
+    liked_by_user = serializers.SerializerMethodField()
     
     class Meta:
         model = ArticleComment
         fields = [
             'id', 'user', 'content', 'is_public', 'is_moderated',
             'parent_comment', 'reply_count', 'replies',
-            'created_at', 'updated_at'
+            'like_count', 'liked_by_user', 'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'user', 'created_at', 'updated_at']
     
@@ -92,6 +94,42 @@ class ArticleCommentSerializer(serializers.ModelSerializer):
         if obj.replies.exists():
             return ArticleCommentSerializer(obj.replies.all(), many=True).data
         return []
+
+    def get_like_count(self, obj):
+        from django.contrib.contenttypes.models import ContentType
+        from apps.interactions.models import UserInteraction
+        ct = ContentType.objects.get_for_model(obj)
+        return UserInteraction.objects.filter(
+            content_type=ct,
+            object_id=obj.id,
+            interaction_type='like',
+            value=True
+        ).count()
+
+    def get_liked_by_user(self, obj):
+        request = self.context.get('request')
+        if not request or not getattr(request, 'user', None) or not request.user.is_authenticated:
+            return False
+        from django.contrib.contenttypes.models import ContentType
+        from apps.interactions.models import UserInteraction
+        ct = ContentType.objects.get_for_model(obj)
+        return UserInteraction.objects.filter(
+            content_type=ct,
+            object_id=obj.id,
+            interaction_type='like',
+            user=request.user,
+            value=True
+        ).exists()
+
+
+class ArticleCommentCreateSerializer(serializers.ModelSerializer):
+    """Sérialiseur de création pour les commentaires (inclut l'article)."""
+    
+    class Meta:
+        model = ArticleComment
+        fields = [
+            'article', 'content', 'is_public', 'parent_comment'
+        ]
 
 
 class ArticleShareSerializer(serializers.ModelSerializer):
@@ -133,6 +171,7 @@ class ArticleListSerializer(serializers.ModelSerializer):
     reading_time_display = serializers.SerializerMethodField()
     is_recent = serializers.BooleanField(read_only=True)
     is_popular = serializers.BooleanField(read_only=True)
+    is_read = serializers.SerializerMethodField()
     
     class Meta:
         model = Article
@@ -142,12 +181,12 @@ class ArticleListSerializer(serializers.ModelSerializer):
             'feed', 'categories', 'status', 'language', 'tags',
             'word_count', 'reading_time', 'reading_time_display',
             'view_count', 'share_count', 'comment_count',
-            'is_recent', 'is_popular'
+            'is_recent', 'is_popular', 'is_read'
         ]
         read_only_fields = [
             'id', 'created_at', 'word_count', 'reading_time',
             'view_count', 'share_count', 'comment_count',
-            'is_recent', 'is_popular'
+            'is_recent', 'is_popular', 'is_read'
         ]
     
     def get_author_display(self, obj):
@@ -170,6 +209,12 @@ class ArticleListSerializer(serializers.ModelSerializer):
             if minutes == 0:
                 return f"{hours}h"
             return f"{hours}h{minutes}"
+
+    def get_is_read(self, obj):
+        request = self.context.get('request')
+        if not request or not getattr(request, 'user', None) or not request.user.is_authenticated:
+            return False
+        return obj.user_interactions.filter(user=request.user, interaction_type='read', value=True).exists()
 
 
 class ArticleDetailSerializer(serializers.ModelSerializer):
@@ -242,7 +287,7 @@ class ArticleCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Article
         fields = [
-            'title', 'description', 'content', 'content_type',
+            'guid', 'title', 'description', 'content', 'content_type',
             'link', 'image_url', 'audio_url', 'video_url',
             'author', 'author_email', 'author_url',
             'published_date', 'updated_date', 'feed', 'categories',
@@ -260,6 +305,13 @@ class ArticleCreateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Un article avec ce GUID existe déjà.")
         
         return data
+
+    def create(self, validated_data):
+        # Assurer un GUID présent
+        if not validated_data.get('guid'):
+            import uuid
+            validated_data['guid'] = f"manual-{uuid.uuid4().hex}"
+        return super().create(validated_data)
 
 
 class ArticleUpdateSerializer(serializers.ModelSerializer):

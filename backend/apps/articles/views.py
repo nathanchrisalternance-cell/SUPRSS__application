@@ -16,13 +16,15 @@ from .serializers import (
     ArticleListSerializer, ArticleDetailSerializer, ArticleCreateSerializer,
     ArticleUpdateSerializer, ArticleInteractionSerializer, ArticleCommentSerializer,
     ArticleShareSerializer, ArticleCollectionSerializer, ArticleSearchSerializer,
-    ArticleStatsSerializer, ArticleExportSerializer
+    ArticleStatsSerializer, ArticleExportSerializer, ArticleCommentCreateSerializer
 )
 from .permissions import (
     CanReadArticle, CanEditArticle, CanDeleteArticle,
     CanCommentArticle, CanShareArticle, IsCommentOwner,
     CanModerateComments, PublicArticleAccess
 )
+from django.contrib.contenttypes.models import ContentType
+from apps.interactions.models import UserInteraction
 from apps.feeds.models import Feed, FeedCategory
 from apps.collections.models import Collection
 
@@ -496,6 +498,11 @@ class ArticleCommentViewSet(viewsets.ModelViewSet):
         
         return ArticleComment.objects.select_related('user', 'article', 'parent_comment').prefetch_related('replies')
     
+    def get_serializer_class(self):
+        if self.action == 'create':
+            return ArticleCommentCreateSerializer
+        return ArticleCommentSerializer
+    
     def get_permissions(self):
         if self.action in ['list', 'retrieve']:
             permission_classes = [PublicArticleAccess]
@@ -508,7 +515,16 @@ class ArticleCommentViewSet(viewsets.ModelViewSet):
         return [permission() for permission in permission_classes]
     
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        # Assigner l'article depuis la route imbriquée si présent
+        article_id = self.kwargs.get('article_pk') or self.kwargs.get('article_id') or self.kwargs.get('article')
+        if not article_id:
+            # Fallback: récupérer depuis le payload si présent
+            article_id = self.request.data.get('article')
+        if article_id:
+            serializer.save(user=self.request.user, article_id=article_id)
+        else:
+            # Fallback: si le payload inclut déjà l'article (via serializer create dédié)
+            serializer.save(user=self.request.user)
     
     @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated, CanModerateComments])
     def moderate(self, request, pk=None):
@@ -520,6 +536,31 @@ class ArticleCommentViewSet(viewsets.ModelViewSet):
         comment.save()
         
         return Response({'status': 'Commentaire modéré'})
+    
+    @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated])
+    def like(self, request, pk=None):
+        """Aimer / retirer le like d'un commentaire"""
+        comment = self.get_object()
+        user = request.user
+        ct = ContentType.objects.get_for_model(comment)
+        interaction, _ = UserInteraction.objects.get_or_create(
+            user=user,
+            content_type=ct,
+            object_id=comment.id,
+            interaction_type='like',
+            defaults={'value': True}
+        )
+        interaction.value = not interaction.value if interaction.pk else True
+        interaction.save()
+        
+        # Recalculer le nombre de likes
+        like_count = UserInteraction.objects.filter(
+            content_type=ct,
+            object_id=comment.id,
+            interaction_type='like',
+            value=True
+        ).count()
+        return Response({'liked_by_user': interaction.value, 'like_count': like_count})
     
     @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated])
     def reply(self, request, pk=None):
@@ -550,7 +591,11 @@ class ArticleShareViewSet(viewsets.ModelViewSet):
         return ArticleShare.objects.filter(user=self.request.user)
     
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        article_id = self.kwargs.get('article_pk') or self.kwargs.get('article_id') or self.request.data.get('article')
+        if article_id:
+            serializer.save(user=self.request.user, article_id=article_id)
+        else:
+            serializer.save(user=self.request.user)
         
         # Incrémenter le compteur de partages
         article = serializer.instance.article
