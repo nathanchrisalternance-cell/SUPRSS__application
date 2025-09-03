@@ -1,5 +1,36 @@
 
 services:
+  # Service Frontend React (Production)
+  frontend:
+    build: ./frontend
+    container_name: suprss_frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - web
+    networks:
+      - suprss_network
+
+  # Service Frontend React (Développement)
+  frontend-dev:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: suprss_frontend_dev
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - web
+    networks:
+      - suprss_network
+
   # Service principal Django
   web:
     build: .
@@ -20,10 +51,9 @@ services:
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
       - SECRET_KEY=your-secret-key-change-in-production
-      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - ALLOWED_HOSTS=127.0.0.1,localhost,0.0.0.0
       - DB_HOST=db
       - REDIS_HOST=redis
-      - CREATE_SUPERUSER=true
     depends_on:
       - db
       - redis
@@ -114,7 +144,7 @@ services:
 
   # Base de données PostgreSQL
   db:
-    image: postgres:15-alpine
+    image: postgres:17-alpine
     container_name: suprss_db
     restart: unless-stopped
     environment:
@@ -208,34 +238,7 @@ services:
     networks:
       - suprss_network
 
-  # Service de logs avec ELK Stack (optionnel)
-  elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
-    container_name: suprss_elasticsearch
-    restart: unless-stopped
-    environment:
-      - discovery.type=single-node
-      - xpack.security.enabled=false
-      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
-    volumes:
-      - elasticsearch_data:/usr/share/elasticsearch/data
-    ports:
-      - "9200:9200"
-    networks:
-      - suprss_network
 
-  kibana:
-    image: docker.elastic.co/kibana/kibana:8.11.0
-    container_name: suprss_kibana
-    restart: unless-stopped
-    environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-    ports:
-      - "5601:5601"
-    depends_on:
-      - elasticsearch
-    networks:
-      - suprss_network
 
 volumes:
   postgres_data:
@@ -252,12 +255,8 @@ volumes:
     driver: local
   grafana_data:
     driver: local
-  elasticsearch_data:
-    driver: local
+
 
 networks:
   suprss_network:
     driver: bridge
-    ipam:
-      config:
-        - subnet: 172.20.0.0/16 
